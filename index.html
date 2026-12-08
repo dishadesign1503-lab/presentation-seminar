@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Futures at the Cinema</title>
+<meta name="claude:search" content="An interactive page that uses fifteen famous film and series posters to introduce Dunne and Raby’s four futures: probable, plausible, possible and preferable. Posters flicker in a row of frames like stop-motion, then the viewer drags or clicks them into lanes and reveals one reading. White, cinematic, poster-led, like a film title sequence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap">
+<style>
+/* VOICE: quiet, cinematic, philosophical; a film title sequence, not a lecture.
+   IDEA: a contact sheet of imagined futures that flickers like stop-motion, then gets sorted.
+   PICTURE: a row of five frames cutting between posters every third of a second.
+   COLOUR and TYPE: pure white ground, black ink, the posters bring all the colour; Poppins 700 / 300.
+   LAYOUT: full-bleed frame row, title card beneath; then a sorting table of five lanes. */
+:root{--gx:max(9vw,28px);--gy:clamp(64px,9vw,150px);color-scheme:light;--bg:#ffffff;--ink:#111111;--blue:#1d3cff;--soft:#6b6b6b;--line:#e4e4e4;--hi:#111111}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 'Poppins',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--gx);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar b{font-weight:600}
+.bar nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:13px}
+.bar>:first-child{white-space:nowrap}
+.bar nav a{text-decoration:none;color:var(--soft)}
+.bar nav a:hover{color:var(--ink)}
+
+/* letterbox intro */
+.lb{position:fixed;left:0;right:0;height:50vh;background:#111;z-index:50;pointer-events:none;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.lb.t{top:0}.lb.b{bottom:0}
+body.open .lb.t{transform:translateY(-100%)}body.open .lb.b{transform:translateY(100%)}
+
+/* scene 1 */
+.s1{border-top:1px solid var(--line);padding:clamp(28px,5vw,72px) var(--gx) clamp(40px,6vw,96px)}
+.reel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,24px);align-items:end}
+.fr{position:relative;aspect-ratio:2/3;overflow:hidden;background:#f2f2f2}
+.fr img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(1.6px) saturate(1.05);transition:filter .25s}
+.fr:hover img{filter:none}
+.fr:nth-child(2),.fr:nth-child(4){transform:translateY(-6%)}
+.fr .ct{position:absolute;left:8px;bottom:6px;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.card1{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(28px,4vw,56px);align-items:end}
+h1{margin:0;font-weight:700;font-size:clamp(28.8px,4.03vw,66.24px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.q{margin:0;font-weight:600;font-size:clamp(22px,2.2vw,32px);line-height:1.25;letter-spacing:-.01em}
+.q span{display:inline-block;background:var(--hi);color:#fff;padding:0 10px;margin:4px 6px 4px 0}
+.lede{margin:16px 0 0;color:var(--soft);max-width:46ch}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 22px;min-height:44px;border:1.5px solid var(--ink);background:none;color:var(--ink);text-decoration:none;font-weight:600}
+.cta:hover{background:var(--ink);color:#fff}
+.title-in{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+body.open .title-in{opacity:1;transform:none}
+body.open .title-in.d2{transition-delay:.35s}body.open .title-in.d3{transition-delay:.7s}
+
+/* scene 2 */
+.s2{padding:var(--gy) var(--gx);border-top:1px solid var(--line)}
+.h2row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+h2{margin:0;font-weight:700;font-size:clamp(23.04px,2.59vw,37.44px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.how{margin:10px 0 0;color:var(--soft);max-width:60ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:hover{background:var(--ink);color:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px;min-height:150px;padding:14px;border:1.5px dashed #cfcfcf}
+.pool:empty{min-height:0;padding:10px 14px}
+.pool:empty::before{content:"All fifteen are sorted.";color:var(--soft);align-self:center}
+.lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.lane{border-top:3px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.lane.drop{background:#f6f6f6}
+.lane header{display:flex;flex-direction:column;gap:2px;background:none;border:0;padding:0;text-align:left;color:inherit}
+.lane .w{font-weight:700;font-size:clamp(24px,2.2vw,34px);line-height:1.05;letter-spacing:-.02em}
+.lane .p{font-size:13px;font-weight:600;color:var(--soft)}
+.lane .d{font-size:14px;color:var(--soft);line-height:1.4;min-height:3.9em}
+.lane.fantasy{border-top-style:dashed}
+.lane.fantasy .w{color:#555}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1;align-content:start;padding-bottom:8px}
+.empty{grid-column:1/-1;font-size:14px;color:var(--soft);line-height:1.45}
+.empty.big{font-size:16px;color:var(--ink);font-weight:600}
+.pc{width:92px;aspect-ratio:2/3;padding:0;border:0;background:#eee;position:relative;touch-action:none;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.slots .pc{width:100%}
+.pc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pc.sel{outline:3px solid var(--ink);outline-offset:3px}
+.pc.dragging{opacity:.35}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:26px;padding:18px;border:1px solid var(--line);min-height:120px}
+.cap img{width:64px;aspect-ratio:2/3;object-fit:cover}
+.cap .t{margin:0;font-weight:600}
+.cap .r{margin:4px 0 0;color:var(--soft)}
+.cap.blank{grid-template-columns:1fr;color:var(--soft)}
+/* tools: one example at a time; scrolling slides a row of tiles, a big title changes below */
+.s3{}
+.s3 .intro3{padding:var(--gy) var(--gx) 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.big{margin:0;font-weight:700;font-size:clamp(31.68px,4.61vw,80.64px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+.big em{font-style:normal;color:var(--blue)}
+.intro3 .how{max-width:40ch}
+.intro3 .src{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.track{position:relative;height:calc(var(--n) * 90vh)}
+.stage{position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px);overflow:hidden}
+.row3{position:relative;height:clamp(220px,44vh,460px)}
+.rail{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:var(--g);transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.tile{flex:none;height:100%;padding:0;border:0;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;transform:scale(.62);opacity:.28;filter:grayscale(1);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s}
+.tile img{width:100%;height:100%;object-fit:contain;display:block}
+.tile.fit img{outline:1px solid var(--line)}
+.tile.on{transform:scale(1);opacity:1;filter:none;box-shadow:0 18px 40px rgba(0,0,0,.16)}
+.cap3{text-align:center;padding:0 var(--gx)}
+.tname{margin:0;font-weight:700;font-size:clamp(28.8px,4.61vw,80.64px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+.tmeta{margin:14px 0 0;font-size:14px;font-weight:600;color:var(--blue)}
+.tex{margin:4px 0 0;font-weight:600}
+.tline{margin:6px auto 0;max-width:56ch;color:var(--soft)}
+.swap{animation:swap .55s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+.nav3{display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px;color:var(--soft)}
+.nav3 button{width:44px;height:44px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:18px}
+.nav3 button:hover{background:var(--ink);color:#fff}
+.bridge{padding:0 var(--gx) clamp(48px,7vw,104px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.also{margin:0;color:var(--soft);font-size:15px}
+.toc{margin:clamp(12px,3vw,40px) 0 0;font-weight:700;font-size:clamp(17.28px,2.16vw,31.68px);letter-spacing:-.03em;line-height:1.05}
+@media(max-width:900px){.s3 .intro3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rail,.tile{transition:none}.swap{animation:none}}
+
+/* cone */
+.s4{padding:var(--gy) var(--gx);border-top:1px solid var(--line)}
+.cone{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:28px;align-items:center}
+.cone svg{width:100%;height:auto;display:block}
+.cone .rg{cursor:pointer;transition:opacity .3s}
+.cone.has .rg{opacity:.28}.cone.has .rg.on{opacity:1}
+.cone text{font-family:'Poppins',Arial,sans-serif;font-size:22px;fill:#111}
+.cone text.s{font-size:16px;fill:#6b6b6b}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.key{min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;font-size:15px}
+.key.on{background:var(--ink);color:#fff}
+.panel h3{margin:0;font-weight:700;font-size:clamp(20.16px,1.87vw,28.8px);letter-spacing:-.02em;line-height:1.05}
+.panel .pp{margin:4px 0 10px;font-size:14px;font-weight:600;color:var(--soft)}
+.panel p.tx{margin:0;color:var(--soft)}
+.later{margin-top:18px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.cone{grid-template-columns:1fr}.tl{grid-template-columns:1fr;gap:8px}}
+@media(max-width:600px){.cone text{display:none}}
+
+/* probable */
+.pz{padding:var(--gy) var(--gx);border-top:1px solid var(--line)}
+.kick{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--blue);letter-spacing:.02em}
+.bq{margin:22px 0 0;max-width:64ch;color:var(--soft)}
+.bq b{color:var(--ink);font-weight:600}
+.pa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);margin-top:clamp(36px,5vw,72px);align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px);align-items:start}
+.duo figure{margin:0;will-change:transform}
+.duo img{width:100%;height:auto;display:block}
+.duo figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.pa h3{margin:0;font-weight:700;font-size:clamp(20.16px,1.87vw,28.8px);letter-spacing:-.02em;line-height:1.05}
+.pa h3 span{font-weight:400;color:var(--soft)}
+.pa .tx{margin:12px 0 0;color:var(--soft);max-width:44ch}
+.pa .so{margin:14px 0 0;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.01em}
+.pts{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.pts li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pts li b{flex:none;width:28px;color:var(--blue)}
+.fact{margin:22px 0 0;padding:14px 16px;border-left:4px solid var(--ink);background:#f6f6f6;font-size:15px}
+.fact b{display:block;margin-bottom:4px}
+.pb{display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(56px,8vw,120px)}
+.pb img{width:100%;max-width:300px;height:auto;display:block;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.pb .but{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
+.pb .say{margin:6px 0 0;font-weight:700;font-size:clamp(20.16px,2.45vw,38.88px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.pb .tx{margin:14px 0 0;color:var(--soft);max-width:46ch}
+.stmt{margin:clamp(64px,9vw,140px) auto 0;max-width:22ch;text-align:center;font-weight:700;font-size:clamp(24.48px,3.6vw,60.48px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+.stmt em{font-style:normal;color:var(--blue)}
+.busbox{margin:clamp(64px,9vw,140px) auto 0;max-width:760px;text-align:center}
+.busbox .ask{margin:0;font-weight:700;font-size:clamp(17.28px,1.87vw,27.36px);letter-spacing:-.02em}
+.bus{position:relative;margin:28px auto 0;width:min(100%,640px);padding-bottom:34px}
+.bus .bd{position:relative;height:150px;border:3px solid var(--ink);border-radius:18px 34px 10px 10px;background:var(--blue);padding:18px 70px 0 18px}
+.bus .wins{display:flex;gap:6px;height:66px}
+.bus .win{flex:1 1 0;min-width:0;overflow:hidden;background:#fff;border:2px solid var(--ink);border-radius:6px;position:relative;transition:flex .9s cubic-bezier(.2,.8,.2,1),border-width .9s,margin .9s}
+.bus .win.x{flex:0 0 0;border-width:0;margin-left:-6px}
+.bus .win i{position:absolute;left:50%;bottom:-4px;width:34px;height:48px;transform:translateX(-50%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bus .win i::before{content:"";position:absolute;left:7px;top:0;width:20px;height:20px;border-radius:50%;background:var(--ink)}
+.bus .win i::after{content:"";position:absolute;left:0;top:23px;width:34px;height:26px;border-radius:14px 14px 0 0;background:var(--ink)}
+.bus .win.x i::before,.bus .win.x i::after{background:#c4705b}
+.bus.sq .win{flex:1 1 0}
+.bus.sq .win.x{border-width:2px;margin-left:0}
+.bus.sq .win i{transform:translateX(-50%) scaleX(.78)}
+.bus .door{position:absolute;right:16px;top:18px;width:38px;height:110px;border:2px solid var(--ink);border-radius:4px;background:#fff}
+.bus .door::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid var(--ink)}
+.bus .stripe{position:absolute;left:18px;right:70px;bottom:22px;height:8px;background:#fff;border-radius:4px}
+.bus .wh{position:absolute;bottom:4px;width:52px;height:52px;border-radius:50%;background:var(--ink);border:10px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.bus .wh.a{left:60px}.bus .wh.b{right:96px}
+.busbox .ans{margin:18px auto 0;max-width:34ch;font-weight:600;font-size:clamp(18px,1.6vw,22px)}
+.busbox .ans span{display:block;margin-top:4px;font-weight:400;font-size:15px;color:var(--soft)}
+.tog{margin-top:18px;display:inline-flex;border:1.5px solid var(--ink)}
+.tog button{min-height:44px;padding:8px 18px;border:0;background:#fff;color:var(--ink);font-weight:600;font-size:15px}
+.tog button.on{background:var(--ink);color:#fff}
+@media(max-width:900px){.pa,.pb{grid-template-columns:1fr}.pb img{max-width:220px}}
+@media(max-width:600px){.bus .bd{height:120px;padding:14px 52px 0 12px}.bus .wins{height:52px;gap:4px}.bus .door{width:28px;height:86px;right:12px;top:14px}.bus .win i{transform:translateX(-50%) scale(.8)}.bus.sq .win i{transform:translateX(-50%) scale(.62,.8)}.bus .wh{width:40px;height:40px;border-width:8px}.bus .wh.a{left:36px}.bus .wh.b{right:70px}}
+@media(prefers-reduced-motion:reduce){.bus .win,.bus .win i{transition:none}.duo figure{transform:none!important}}
+
+/* plausible */
+.pl2{border-top:0;padding-top:0}
+.ptr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(32px,5vw,64px)}
+.ptr li{list-style:none;padding:clamp(18px,2vw,28px);border:1.5px solid var(--ink);display:flex;flex-direction:column;gap:8px}
+.ptr{padding:0}
+.ptr .n{font-size:14px;font-weight:600;color:var(--blue)}
+.ptr .h{font-weight:700;font-size:clamp(20px,1.8vw,26px);line-height:1.15;letter-spacing:-.01em}
+.ptr .s{color:var(--soft);font-size:15px}
+.wx{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wx div{padding:clamp(20px,3vw,40px) clamp(8px,2vw,24px);display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
+.wx div+div{border-left:1px solid var(--line)}
+.wx svg{flex:none;width:clamp(48px,6vw,84px);height:auto}
+.wx .t{font-weight:700;font-size:clamp(20px,2.2vw,32px);line-height:1.1;letter-spacing:-.02em}
+.wx .t span{display:block;font-size:14px;font-weight:600;color:var(--soft);letter-spacing:0;margin-bottom:4px}
+.story{margin-top:clamp(48px,7vw,104px)}
+.story .but{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
+.story h3{margin:6px 0 0;font-weight:700;font-size:clamp(20.16px,2.45vw,38.88px);line-height:1.02;letter-spacing:-.035em}
+.tl3{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.tl3 li{position:relative;padding:22px clamp(10px,2vw,28px) 0 0}
+.tl3 li::before{content:"";position:absolute;left:0;top:-10px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.tl3 li:last-child::before{background:var(--blue)}
+.tl3 b{display:block;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em}
+.tl3 span{display:block;margin-top:6px;color:var(--soft)}
+.chk{margin-top:18px;font-size:13px;color:var(--soft)}
+.film{display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(32px,5vw,64px)}
+.film img{width:100%;max-width:440px;height:auto;display:block;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.film h3{margin:0;font-weight:700;font-size:clamp(20.16px,1.87vw,28.8px);letter-spacing:-.02em;line-height:1.05}
+.film h3 span{font-weight:400;color:var(--soft)}
+.stars{margin:10px 0 0;font-size:clamp(20.16px,2.16vw,31.68px);letter-spacing:.08em;color:var(--blue)}
+.stars i{font-style:normal;color:#d6d6d6}
+.bus .snow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s}
+.bus .snow b{position:absolute;color:#fff;font-size:30px;line-height:1}
+.bus.cold .bd{background:#9fd2ff;transition:background .9s}
+.bus .bd{transition:background .9s}
+.bus.cold .snow{opacity:1}
+.busbox .sun{position:absolute;right:-96px;top:-8px;width:74px;height:74px;border-radius:50%;background:#c4705b;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);transition:opacity .6s,transform .6s}
+.busbox.v .sun{opacity:1;transform:scale(1)}
+@media(max-width:900px){.ptr{grid-template-columns:1fr}.film{grid-template-columns:1fr}.film img{max-width:220px}.tl3{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--ink)}.tl3 li{padding:0 0 22px 22px}.tl3 li::before{left:-10px;top:4px}}
+@media(max-width:600px){.wx{grid-template-columns:1fr}.wx div+div{border-left:0;border-top:1px solid var(--line)}.busbox .sun{width:52px;height:52px;font-size:13px;top:-58px;right:0}}
+
+/* possible */
+.two{display:flex;align-items:center;gap:clamp(16px,3vw,40px);margin-top:clamp(40px,6vw,88px);padding:clamp(20px,3vw,40px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.two .big2{flex:none;font-weight:700;font-size:clamp(86.4px,11.52vw,172.8px);line-height:.8;letter-spacing:-.06em;color:var(--blue)}
+.two .t{margin:0;font-weight:700;font-size:clamp(15.84px,1.73vw,25.92px);line-height:1.1;letter-spacing:-.02em}
+.two .s{margin:10px 0 0;color:var(--soft)}
+.wx.np div{display:block}
+.wide{margin:clamp(32px,5vw,64px) 0 0}
+.wide img{width:100%;height:auto;display:block}
+.wide figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.fhead{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);margin-top:clamp(24px,3vw,40px);align-items:start}
+.fhead h3{margin:0;font-weight:700;font-size:clamp(20.16px,1.87vw,28.8px);letter-spacing:-.02em;line-height:1.05}
+.fhead h3 span{font-weight:400;color:var(--soft)}
+.fhead .pts{margin-top:0}
+.podbus{display:flex;height:150px;padding-bottom:0;margin-bottom:34px}
+.two+.wx{margin-top:0;border-top:0}
+.pod{position:relative;flex:1 1 0;height:120px;background:var(--blue);border:3px solid var(--ink);border-left-width:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),border-radius 1s,margin 1s,border-width 1s}
+.pod:first-child{border-left-width:3px;border-radius:18px 0 0 10px}
+.pod:last-child{border-radius:0 34px 10px 0}
+.pod .wins{display:flex;gap:6px;height:56px;padding:14px 10px 0}
+.pod:last-child .wins{padding-right:52px}
+.pod::after{content:"";position:absolute;left:50%;bottom:-24px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--ink);border:8px solid #fff;box-shadow:0 0 0 3px var(--ink);box-sizing:border-box}
+.pod .door{top:14px;right:10px;width:32px;height:86px}
+.podbus.split .pod{border-left-width:3px;border-radius:14px 24px 8px 8px;margin:0 8px}
+.podbus.split .pod:nth-child(1){transform:translate(-36px,-14px) rotate(-7deg)}
+.podbus.split .pod:nth-child(2){transform:translate(-12px,20px) rotate(4deg)}
+.podbus.split .pod:nth-child(3){transform:translate(12px,-18px) rotate(-4deg)}
+.podbus.split .pod:nth-child(4){transform:translate(36px,14px) rotate(7deg)}
+@media(max-width:900px){.fhead{grid-template-columns:1fr}}
+@media(max-width:600px){.two{flex-direction:column;align-items:flex-start}.pod{height:96px}.pod .wins{height:44px;gap:4px;padding:10px 6px 0}.pod:last-child{flex-grow:1.3}.pod:last-child .wins{padding-right:30px}.pod .door{width:18px;height:70px;top:10px;right:6px}.pod::after{width:30px;height:30px;margin-left:-15px;bottom:-18px;border-width:6px}.podbus.split .pod{margin:0 4px}.podbus.split .pod:nth-child(1){transform:translate(-10px,-12px) rotate(-7deg)}.podbus.split .pod:nth-child(4){transform:translate(10px,12px) rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.pod{transition:none}}
+
+/* preferable */
+.callback{margin-top:clamp(32px,5vw,64px);display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(18px,2.4vw,32px);background:#f6f6f6}
+.callback .lane0{flex:none;width:clamp(90px,10vw,140px);aspect-ratio:2/3;border:2px dashed #c4705b;display:flex;align-items:center;justify-content:center;color:#c4705b;font-weight:700;font-size:13px;text-align:center;padding:6px}
+.callback .t{margin:0;font-weight:700;font-size:clamp(15.84px,1.73vw,25.92px);line-height:1.1;letter-spacing:-.02em}
+.callback .s{margin:8px 0 0;color:var(--soft)}
+.barb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(24px,3vw,40px)}
+.barb .ph{position:relative;max-width:460px}
+.barb .ph img{width:100%;height:auto;display:block}
+.barb .ph img{transition:filter .8s}
+.barb.ken .ph img{filter:hue-rotate(250deg) saturate(.85)}
+.barb .ph::after{content:"Barbieland";position:absolute;left:12px;top:12px;padding:4px 10px;background:#e0559c;color:#fff;font-weight:700;font-size:14px}
+.barb.ken .ph::after{content:"Kendom";background:#3d68a8}
+.pinkpanel{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#f7a8cf;color:#fff;text-align:center;padding:24px;transition:background .6s}
+.pinkpanel b{font-size:clamp(28.8px,3.6vw,57.6px);font-weight:700;letter-spacing:-.04em;line-height:.9}
+.pinkpanel span{font-weight:600}
+.barb.ken .pinkpanel{background:#5b86c4}
+.barb h3{margin:0;font-weight:700;font-size:clamp(20.16px,1.87vw,28.8px);letter-spacing:-.02em;line-height:1.05}
+.barb h3 span{font-weight:400;color:var(--soft)}
+.forwho{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.forwho p{margin:0;font-weight:600}
+.forwho .tog{margin-top:0}
+.forwho .tog button.on{background:#e0559c}
+.barb.ken .forwho .tog button.on{background:#3d68a8}
+.wtxt{margin:16px 0 0;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.01em;min-height:2.4em}
+.vbus .bd{display:flex;flex-direction:column}
+.vbus .wins .dv{flex:none;width:4px;background:var(--ink);margin:-18px 2px 0}
+.vbus .labs{display:flex;margin-top:8px;font-weight:700;font-size:13px;letter-spacing:.08em;color:#fff}
+.vbus .labs span{flex:1;text-align:center}
+.vbus .win.k i{animation:bop .5s ease-in-out infinite alternate}
+.vbus .win.k:nth-child(2n) i{animation-delay:.25s}
+@keyframes bop{to{transform:translateX(-50%) translateY(-6px) rotate(6deg)}}
+.vbus .notes{position:absolute;right:90px;top:-34px;font-size:26px;color:var(--ink);letter-spacing:10px;animation:float 1.6s ease-in-out infinite alternate}
+.vbus .shh{position:absolute;left:30px;top:-30px;font-weight:700;font-size:16px;color:var(--soft)}
+@keyframes float{to{transform:translateY(-8px)}}
+.votes{margin-top:18px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.votes button{min-height:48px;padding:8px 18px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:10px}
+.votes button b{min-width:2ch;padding:2px 8px;background:var(--ink);color:#fff;font-size:15px}
+.votes button.lead{background:var(--blue);color:#fff;border-color:var(--blue)}
+.votes button.lead b{background:#fff;color:var(--blue)}
+.votes .rs{border-color:var(--line);color:var(--soft);font-weight:600;font-size:14px}
+@media(max-width:900px){.barb{grid-template-columns:1fr}.barb .ph{max-width:360px}}
+@media(max-width:600px){.callback{flex-direction:column;align-items:flex-start}.vbus .notes{right:40px}.vbus .labs{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.vbus .win.k i,.vbus .notes{animation:none}}
+
+/* fantasy */
+.paths{margin-top:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.paths .row{display:grid;grid-template-columns:minmax(90px,.7fr) minmax(0,1.6fr) minmax(0,1.2fr);gap:clamp(12px,2vw,28px);align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.paths .nm{font-weight:700;font-size:clamp(18px,1.6vw,24px)}
+.paths .trk{position:relative;height:16px;display:flex;align-items:center}
+.paths .trk::before{content:"";position:absolute;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.paths .trk .ln{position:absolute;left:8px;right:0;height:3px;background:var(--ink)}
+.paths .trk .ln::after{content:"";position:absolute;right:-2px;top:-6px;border-left:12px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.paths .row.f .ln{left:46%;background:none;border-top:3px dashed #c4705b;height:0}
+.paths .row.f .ln::after{border-left-color:#c4705b;top:-8px}
+.paths .tx{color:var(--soft)}
+.paths .row.f .tx{color:#c4705b;font-weight:700}
+.paths .lab0{display:block;font-size:13px;font-weight:600;color:var(--soft);margin:12px 0 0}
+.fbus{margin-top:clamp(100px,12vw,170px)}
+.bus{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.bus .wing{position:absolute;top:-92px;width:170px;height:100px;opacity:0;transform:scale(0);transition:opacity .4s,transform .6s}
+.bus .wing svg{width:100%;height:100%;display:block}
+.bus .wing.l{left:70px;transform-origin:100% 100%}.bus .wing.r{right:110px;transform-origin:0 100%}
+.bus .wing.r svg{transform:scaleX(-1)}
+.bus.fly .wing{opacity:1;transform:scale(1)}
+.bus.fly .wing.l{animation:flapL .5s ease-in-out .7s infinite alternate}
+.bus.fly .wing.r{animation:flapR .5s ease-in-out .7s infinite alternate}
+@keyframes flapL{from{transform:rotate(0)}to{transform:rotate(-22deg)}}
+@keyframes flapR{from{transform:rotate(0)}to{transform:rotate(22deg)}}
+.fbus .bus{margin-top:120px}
+.bus.fly{transform:translateY(-44px);animation:hover 1.3s ease-in-out 1.1s infinite alternate}
+@keyframes hover{from{transform:translateY(-44px)}to{transform:translateY(-58px)}}
+.fbus .shd{display:block;width:60%;height:14px;margin:-18px auto 0;border-radius:50%;background:rgba(0,0,0,.12);transition:transform 1s,opacity 1s}
+.fbus.v .shd{transform:scale(.6);opacity:.6}
+@media(max-width:700px){.paths .row{grid-template-columns:1fr;gap:6px}.bus .wing{width:110px;height:66px;top:-60px}.bus .wing.l{left:30px}.bus .wing.r{right:60px}.fbus .bus{margin-top:80px}}
+@media(prefers-reduced-motion:reduce){.bus.fly,.bus.fly .wing{animation:none}}
+/* finale */
+.fin{padding:var(--gy) var(--gx);border-top:1px solid var(--line)}
+.five{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.five li{display:flex;flex-direction:column;gap:10px;padding:clamp(14px,1.4vw,20px);border:1.5px solid var(--ink)}
+.five .n{font-size:13px;font-weight:600;color:var(--blue)}
+.five .h{font-weight:700;font-size:clamp(18px,1.5vw,24px);letter-spacing:-.01em}
+.five .mini{height:78px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.five .mini .bus{zoom:.36;margin:0;flex:none;width:640px}
+.five .mini .bus.fly{animation:none;transform:translateY(-44px)}
+.five .mini .podbus{height:150px;zoom:.3}
+.five .mini{margin-top:26px}
+.five .t{color:var(--soft);font-size:15px}
+.five li.f{border-color:#c4705b}
+.five li.f .n{color:#c4705b}
+@media(max-width:1100px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.five{grid-template-columns:1fr}.five .mini .bus{zoom:.44}}
+
+/* fantasy title */
+.fx{position:relative;overflow:hidden;min-height:min(100vh,980px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,8vw,120px) var(--gx) clamp(160px,18vw,260px);color:#fff;background:radial-gradient(120% 80% at 50% 0%,#0a1238 0%,#13235e 45%,#2c4fa3 78%,#7da2e6 100%)}
+.fx .sky{position:absolute;inset:0;pointer-events:none}
+.fx .sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.8;animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.15;transform:scale(.6)}}
+.fx .shoot{position:absolute;top:14%;left:-10%;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(-18deg);animation:shoot 6s ease-in 1.5s infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-18deg)}6%{opacity:1}22%{opacity:0;transform:translate(70vw,-22vh) rotate(-18deg)}100%{opacity:0;transform:translate(70vw,-22vh) rotate(-18deg)}}
+.fx .kick{position:relative;color:#cfe0ff}
+.fx .word{position:relative;margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(79.2px,13.68vw,216px);line-height:1;letter-spacing:0;background:linear-gradient(180deg,#ffffff 20%,#cfe3ff 60%,#9cc2ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(170,205,255,.75)) drop-shadow(0 4px 30px rgba(120,160,255,.45));padding:0 .2em}
+.fx .spk{position:absolute;color:#fff;text-shadow:0 0 12px #bcd6ff;animation:tw 1.8s ease-in-out infinite alternate}
+.fx .sub{position:relative;margin:clamp(4px,1vw,14px) 0 0;font-weight:700;font-size:clamp(18.72px,2.16vw,33.12px);letter-spacing:-.02em}
+.fx .bq{position:relative;margin:14px auto 0;color:#dbe7ff;max-width:none}
+.fx .bq b{color:#fff}
+.fx .list{position:relative;margin:22px 0 0;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#cfe0ff}
+.fx .castle{position:absolute;left:50%;bottom:0;width:min(560px,90vw);transform:translateX(-50%);pointer-events:none}
+.fx .chr{position:absolute;z-index:1;width:clamp(110px,16vw,240px);height:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));animation:bob 3.2s ease-in-out infinite alternate}
+.fx .chr.c1{left:3%;bottom:6%}.fx .chr.c2{right:3%;bottom:6%;animation-delay:.8s}
+.fx .chr.c3{left:7%;top:12%;width:clamp(80px,11vw,170px);animation-delay:1.4s}.fx .chr.c4{right:7%;top:12%;width:clamp(80px,11vw,170px);animation-delay:2s}
+@keyframes bob{to{transform:translateY(-16px)}}
+.fx + .pz{border-top:0}
+@media(max-width:700px){.fx .chr.c3,.fx .chr.c4{display:none}.fx .chr{width:92px}}
+@media(prefers-reduced-motion:reduce){.fx .sky i,.fx .spk,.fx .chr,.fx .shoot{animation:none}}
+
+/* cone map + fan-out */
+.cone .go{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 16px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.cone .go:hover{background:var(--ink);color:#fff}
+.s4 .src{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.cone .axis text{font-size:20px}
+#coneBox polygon.rg{transform-box:view-box;transform-origin:90px 310px;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#coneBox.drawn polygon.rg{transform:none}
+#coneBox polygon[data-k="probable"]{transition-delay:.1s,0s}
+#coneBox polygon[data-k="plausible"]{transition-delay:.6s,0s}
+#coneBox polygon[data-k="possible"]{transition-delay:1.1s,0s}
+#coneBox polygon[data-k="preferable"]{transition-delay:1.8s,0s}
+#coneBox svg > text{opacity:0;transition:opacity .6s 2.2s}
+#coneBox.drawn svg > text{opacity:1}
+#coneBox.drawn.done polygon.rg{transition-delay:0s}
+@media(prefers-reduced-motion:reduce){#coneBox polygon.rg{transform:none;transition:opacity .3s}#coneBox svg > text{opacity:1}}
+
+/* bus cone */
+.bc{margin-top:clamp(28px,4vw,56px)}
+.bc svg{width:100%;height:auto;display:block}
+.bc text{font-family:'Poppins',Arial,sans-serif}
+.bc .cl{font-size:22px;fill:#111;font-weight:600}
+.bc .cl.p{fill:#8a3f2c}.bc .cl.f{fill:#c4705b}
+.bc .bl{font-size:17px;font-weight:600;fill:#111}
+.bc .bl.f{fill:#c4705b}
+.bc .sn{font-size:14px;fill:#fff}
+.bc .sn2{font-size:20px;fill:#111}
+.bc g.b{opacity:0;transform:translateY(16px) scale(.85);transform-box:fill-box;transform-origin:center;transition:opacity .6s var(--d),transform .8s cubic-bezier(.2,.8,.2,1) var(--d)}
+.bc.in g.b{opacity:1;transform:none}
+.bc.in g.b.fly{animation:hover2 1.4s ease-in-out 2.6s infinite alternate}
+@keyframes hover2{to{transform:translateY(-10px)}}
+@media(max-width:600px){.bc .bl{font-size:22px}.bc .cl{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.bc g.b{opacity:1;transform:none;transition:none}.bc.in g.b.fly{animation:none}}
+
+/* bus cone highlight */
+.bc g.b>*{transition:filter .4s,opacity .4s;filter:grayscale(1)}
+.bc.has g.b:not(.on)>*{opacity:.35}
+.bc g.b.on>*{filter:none}
+.bc .ck{cursor:pointer}
+.bc .ck:hover,.bc .ck.on{fill:#1d3cff}
+.bc .cp{transition:stroke .3s}
+.bc .cp.on{stroke:#1d3cff;stroke-width:4}
+.bc .cp.mg{stroke:#1d3cff;stroke-width:2;stroke-dasharray:8 6}
+.bcp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:18px}
+.bcp .keys{margin:0}
+.bcp .bt{margin:0;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.01em}
+.bcp .bx{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.bcp .mw{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--soft)}
+.bcp .mw span{padding:3px 10px;border:1.5px dashed var(--blue);color:var(--blue)}
+@media(max-width:900px){.bcp{grid-template-columns:1fr}}
+
+/* why speculate */
+.why .gvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:4px}
+.why .gv{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+.why .gv svg{width:28px;height:28px;flex:none}
+.why .gv b{font-weight:400}
+.tilt{margin-top:clamp(40px,6vw,88px)}
+.tilt svg{width:100%;height:auto;display:block}
+.tilt text{font-family:'Poppins',Arial,sans-serif;font-size:22px;font-weight:600;fill:#111}
+.tilt .tl.p{fill:#8a3f2c}
+.tilt .pg{transform-box:view-box;transform-origin:90px 310px;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.tilt.up .pg{transform:rotate(-7deg)}
+.tilt .tog{display:flex;width:max-content;margin:18px auto 0}
+.tilt .tcap{margin:14px auto 0;text-align:center;color:var(--soft);max-width:52ch}
+.why .lane0.v{border-style:solid;font-weight:600;flex-direction:column;gap:6px;aspect-ratio:auto;padding:16px 8px;font-size:15px}
+.tilt .pg text{fill:#1d3cff}
+.tilt .ghost{opacity:0;transition:opacity .6s}.tilt.up .ghost{opacity:.5}
+.why .lane0.v b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.tilt .pg{transition:none}}
+
+/* conclusion */
+.three{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.three li{display:grid;grid-template-columns:clamp(56px,8vw,120px) minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:baseline;padding:clamp(18px,2.4vw,32px) 0;border-bottom:1.5px solid var(--ink)}
+.three .n{font-weight:700;font-size:clamp(20.16px,2.45vw,40.32px);color:var(--blue);letter-spacing:-.03em}
+.three .h{display:block;font-weight:700;font-size:clamp(17.28px,1.87vw,30.24px);line-height:1.08;letter-spacing:-.025em}
+.three .s{display:block;margin-top:6px;color:var(--soft)}
+.home{margin-top:clamp(48px,7vw,104px);padding:clamp(24px,3.4vw,48px);background:var(--ink);color:#fff;text-align:center}
+.home .l{margin:0;color:#cfcfcf}
+.home .qs{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,3vw,48px);font-weight:700;font-size:clamp(21.6px,3.17vw,51.84px);letter-spacing:-.04em;line-height:1}
+.home .qs em{font-style:normal;color:#8fa2ff}
+
+/* final what-if */
+.wif{padding:clamp(48px,8vw,120px) var(--gx);border-top:1px solid var(--line);text-align:center}
+.wif .wq{margin:0 auto;max-width:16ch;font-weight:700;font-size:clamp(31.68px,5.04vw,89.28px);line-height:.95;letter-spacing:-.05em;text-wrap:balance}
+.wif .wq em{font-style:normal;color:var(--blue)}
+.wif .pat{display:inline-block;margin-top:clamp(32px,5vw,64px);padding:clamp(16px,2vw,24px) clamp(20px,3vw,40px);border:2px solid var(--ink)}
+.wif .pat .lb{display:block;font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.wif .pat p{margin:6px 0 0;font-weight:700;font-size:clamp(15.84px,1.87vw,28.8px);letter-spacing:-.02em}
+.wif .pat u{text-decoration:none;display:inline-block;min-width:4.5em;border-bottom:3px solid var(--blue);color:var(--blue);font-weight:600}
+.clue{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);text-align:left}
+.clue li{display:flex;flex-direction:column;gap:6px;padding:clamp(14px,1.4vw,20px);border:1.5px solid var(--ink)}
+.clue b{font-size:clamp(18px,1.5vw,22px);font-weight:700;color:var(--blue)}
+.clue span{font-weight:600;line-height:1.3}
+.clue i{font-style:normal;font-size:14px;color:var(--soft)}
+.clue li.f{border-color:#c4705b}.clue li.f b{color:#c4705b}
+.wif .tip{margin:clamp(24px,3vw,40px) 0 0;color:var(--soft)}
+.wif .wq{max-width:20ch;font-size:clamp(28.8px,4.03vw,72px)}
+.wif .exl{margin:clamp(28px,4vw,48px) 0 10px;font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.wif .ex{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;max-width:900px;font-size:15px;color:var(--soft)}
+.wif .ex li{white-space:nowrap}
+@media(max-width:560px){.wif .ex{flex-direction:column;gap:6px}.wif .ex li{white-space:normal}}
+@media(max-width:1000px){.clue{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.clue{grid-template-columns:1fr}}
+
+.end{padding:clamp(40px,7vw,110px) var(--gx);text-align:center;border-top:1px solid var(--line)}
+.end blockquote{margin:0 auto;max-width:28ch;font-weight:600;font-size:clamp(18.72px,2.16vw,31.68px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.end cite{display:block;margin-top:14px;font-style:normal;color:var(--soft)}
+.end .q2{margin:28px auto 0;max-width:52ch;color:var(--soft)}
+
+@media(max-width:900px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.card1{grid-template-columns:1fr}}
+@media(max-width:600px){.reel{grid-template-columns:repeat(3,minmax(0,1fr))}.reel .fr:nth-child(n+4){display:none}.lanes{grid-template-columns:1fr}.pc{width:72px}.bar nav{display:none}}
+@media(prefers-reduced-motion:reduce){.lb{display:none}.title-in{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
+
+<header class="bar">
+<span><b>Speculative Everything</b> · Session 4</span>
+<nav><a href="#tools">Tools</a><a href="#imagine">Cinema</a><a href="#sort">Sort</a><a href="#cone">Cone</a><a href="#probable">Probable</a><a href="#plausible">Plausible</a><a href="#possible">Possible</a><a href="#preferable">Preferable</a><a href="#fantasy">Fantasy</a><a href="#buses">Recap</a><a href="#why">Why</a><a href="#conclusion">Conclusion</a><a href="#ask">Ask</a><a href="#whatif">What if?</a></nav>
+</header>
+
+<main>
+<section class="s3" id="tools" aria-label="Design borrows its tools">
+<div class="intro3">
+<h2 class="big">Design borrows its <em>tools.</em></h2>
+<div>
+<p class="how">To speculate, Dunne and Raby say, look beyond design. Borrow from cinema, literature, science, ethics, politics and art, mix their methods, and make ideas, not only things.</p>
+<p class="src">Scroll to move through the toolbox, one example at a time.</p>
+</div>
+</div>
+<div class="track" id="track">
+<div class="stage">
+<div class="row3" id="row3"><div class="rail" id="rail"></div></div>
+<div class="cap3" id="cap3" aria-live="polite"></div>
+<div class="nav3"><button id="prev3" aria-label="Previous tool">←</button><span id="cnt3"></span><button id="next3" aria-label="Next tool">→</button></div>
+</div>
+</div>
+<div class="bridge"><p class="also">Also in the toolbox: reductio ad absurdum, prefigurative futures, and more.</p>
+<p class="toc">And where do most of us meet imagined futures?</p>
+<a class="cta" href="#imagine">At the cinema ↓</a></div>
+</section>
+
+<section class="s1" id="imagine" aria-label="Imagined futures">
+<div class="reel" id="reel" aria-label="Five frames cutting between the fifteen posters"></div>
+<div class="card1">
+<div>
+<h1 class="title-in">Someone imagined every one of these futures.</h1>
+</div>
+<div class="title-in d2">
+<p class="q"><span>Which will happen?</span><span>Which could?</span><span>Which should?</span></p>
+<p class="lede">Dunne and Raby don’t try to predict the future. They use imagined ones to see the present more clearly, and to argue about the future we actually want.</p>
+<a class="cta title-in d3" href="#sort">Sort the futures ↓</a>
+</div>
+</div>
+</section>
+
+<section class="s2" id="sort" aria-label="Sort the futures">
+<div class="h2row">
+<div>
+<h2>Same fifteen films. Now, where do they belong?</h2>
+<p class="how">Drag a poster into a lane, or tap a poster and then tap a lane’s name. Argue first, then reveal one reading.</p>
+</div>
+<div class="tools">
+<button class="btn solid" id="reveal">Reveal a reading</button>
+<button class="btn" id="reset">Shuffle back</button>
+</div>
+</div>
+<div class="pool" id="pool" aria-label="Unsorted posters"></div>
+<div class="lanes" id="lanes"></div>
+<div class="cap blank" id="cap" aria-live="polite">Tap any poster to read why it might sit where it does.</div>
+</section>
+
+
+<section class="s4" id="cone" aria-label="The four futures as cones">
+<h2>Futures fan out from now.</h2>
+<p class="how">The futurologist Stuart Candy showed this diagram at the Royal College of Art in 2009: cones fanning out from the present, each a level of likelihood. Dunne and Raby found it “imperfect but helpful” and adapted it.</p>
+<p class="src">The map of the talk. Tap a cone, then jump to its slides.</p>
+<div class="cone" id="coneBox">
+<svg viewBox="0 0 1140 690" role="img" aria-label="Cones fanning from the present: possible is widest, plausible inside it, probable at the centre, and a preferable wedge that overlaps the probable and the plausible. Outside every cone lies make-believe.">
+<rect class="rg" data-k="fantasy" x="0" y="0" width="1140" height="620" fill="#ffffff"/>
+<g class="axis"><line x1="90" y1="650" x2="1080" y2="650" stroke="#111" stroke-width="3"/><polygon points="1080,640 1100,650 1080,660" fill="#111"/><text x="70" y="684">Now</text><text x="1010" y="684">Future</text><text class="s" x="300" y="684">further out: less likely, and freer to imagine</text></g>
+<polygon class="rg" data-k="possible" points="90,310 900,30 900,590" fill="#ececec"/>
+<polygon class="rg" data-k="plausible" points="90,310 900,130 900,520" fill="#d0d0d0"/>
+<polygon class="rg" data-k="probable" points="90,310 900,250 900,400" fill="#8e8e8e"/>
+<polygon class="rg" data-k="preferable" points="90,310 720,172 736,298" fill="#c4705b" fill-opacity=".92"/>
+<circle class="rg" data-k="present" cx="90" cy="310" r="10" fill="#111"/>
+<text x="20" y="352">Now</text>
+<text x="920" y="46">Possible</text><text class="s" x="920" y="70">might</text>
+<text x="920" y="150">Plausible</text><text class="s" x="920" y="174">could</text>
+<text x="920" y="320">Probable</text><text class="s" x="920" y="344">likely</text>
+<text x="600" y="150">Preferable</text><text class="s" x="600" y="126">want</text>
+<text x="200" y="560">Make-believe</text><text class="s" x="200" y="584">outside every cone</text>
+</svg>
+<div>
+<div class="keys" id="keys"></div>
+<div class="panel" id="panel" aria-live="polite"><h3>Pick a cone.</h3><p class="pp">Probable · Plausible · Possible · Preferable</p><p class="tx">Tap a cone, or a name, to read about it.</p></div>
+<p class="later">Next: each cone, one by one.</p>
+</div>
+</div>
+</section>
+
+<section class="pz" id="probable" aria-label="Probable futures">
+<p class="kick">01 · Probable · likely</p>
+<h2 class="big">What happens if we just <em>keep going.</em></h2>
+<p class="bq">“This is where most designers operate.” <b>Dunne &amp; Raby, p. 3</b></p>
+
+<div class="pa">
+<div class="duo" id="duo">
+<figure><img src="art/parasite-below.jpg" alt="Parasite: the Kim family in their semi-basement flat, a dark alley outside, and Mr Kim in the glass house"><figcaption>Below the street</figcaption></figure>
+<figure><img src="art/parasite-above.jpg" alt="Parasite: the Park family’s glass house, lawn, bath and garden at dusk"><figcaption>Up the hill</figcaption></figure>
+</div>
+<div>
+<h3>Parasite <span>(2019)</span></h3>
+<p class="tx">Nothing in it is invented. No new technology, no disaster, no aliens. The gap between rich and poor simply keeps going.</p>
+<p class="so">That’s the probable future: today, continued.</p>
+<ul class="pts">
+<li><b>01</b><span>Most designers work here.</span></li>
+<li><b>02</b><span>Only a crash, an eco disaster or a war breaks it.</span></li>
+<li><b>03</b><span>We judge “good design” by it, without noticing.</span></li>
+</ul>
+<p class="fact"><b>August 2022, Seoul.</b>Floods drowned three people of one family in a basement flat like the Kims’. The city said it would phase these homes out. The film’s flood came true three years later.</p>
+</div>
+</div>
+
+<div class="pb">
+<img src="posters/contagion.jpg" alt="Contagion film poster">
+<div>
+<p class="but">But the cone can move.</p>
+<p class="say">Contagion (2011) imagined a pandemic. Nine years later, it happened.</p>
+<p class="tx">One of the book’s “extreme upheavals” arrived, and overnight the probable future was a different one.</p>
+</div>
+</div>
+
+<p class="stmt">Probable is not what will happen. It’s what happens if nobody <em>imagines otherwise.</em></p>
+
+<div class="busbox">
+<p class="ask">Your bus to uni tomorrow?</p>
+<div class="bus" data-m="sq" role="img" aria-label="A bus with six passengers; its seats get narrower and two more passengers squeeze in">
+<div class="bd"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span><span class="win x"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span><span class="win x"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span></div><div class="door"></div><div class="stripe"></div></div>
+<span class="wh a"></span><span class="wh b"></span>
+</div>
+<div class="tog" role="group" aria-label="Show the bus"><button data-v="0" class="on">Today</button><button data-v="1">Probably</button></div>
+<p class="ans">Same bus. Seats a bit narrower, so two more people fit.<span>You’ve felt it already.</span></p>
+</div>
+</section>
+
+<section class="pz" id="plausible" aria-label="Plausible futures">
+<p class="kick">02 · Plausible · could</p>
+<h2 class="big">What <em>could</em> happen.</h2>
+<p class="bq">“The space of scenario planning and foresight.” <b>Dunne &amp; Raby, p. 4</b></p>
+
+<ul class="ptr">
+<li><span class="n">01</span><span class="h">Wider than probable.</span><span class="s">Not what will happen, but what could.</span></li>
+<li><span class="n">02</span><span class="h">The home of scenario planning and foresight.</span><span class="s">Companies and governments rehearse different futures.</span></li>
+<li><span class="n">03</span><span class="h">Royal Dutch Shell, 1970s.</span><span class="s">Modelled “alternative near-future global situations”: big economic or political shifts, so it could survive whichever came.</span></li>
+<li><span class="n">04</span><span class="h">Not prediction.</span><span class="s">It’s “not about prediction” but being “prepared for and thrive in a number of different futures.”</span></li>
+</ul>
+
+<div class="wx">
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="34" r="12" fill="#c9c9c9"/><circle cx="38" cy="28" r="14" fill="#c9c9c9"/><rect x="12" y="34" width="42" height="12" rx="6" fill="#c9c9c9"/><circle cx="48" cy="16" r="8" fill="#c4705b"/></svg><p class="t"><span>Probable</span>The weather forecast.</p></div>
+<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30a26 22 0 0 1 52 0z" fill="#1d3cff"/><path d="M32 30v20a6 6 0 0 1-12 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 26h56" stroke="#111" stroke-width="4"/><rect x="6" y="24" width="22" height="16" rx="7" fill="#111"/><rect x="36" y="24" width="22" height="16" rx="7" fill="#111"/><path d="M28 30q4-4 8 0" fill="none" stroke="#111" stroke-width="4"/></svg><p class="t"><span>Plausible</span>Packing an umbrella and sunglasses.</p></div>
+</div>
+
+<div class="story">
+<p class="but">The real story behind their example</p>
+<h3>Shell wasn’t predicting. It was rehearsing.</h3>
+<ol class="tl3">
+<li><b>Early 1970s</b><span>Shell’s planners rehearse a scenario: what if oil suddenly becomes scarce and expensive?</span></li>
+<li><b>1973</b><span>The oil crisis hits. Prices jump about four times.</span></li>
+<li><b>Ready</b><span>Shell has already practised this future. Its rivals haven’t.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="pz pl2" aria-label="Plausible: our example">
+<div class="film">
+<img src="art/nosedive.jpg" alt="Stills from Black Mirror, Nosedive: a pastel street, an eye with a rating lens, Lacie smiling at her phone, her score of 4.2, and her breakdown" onerror="this.onerror=null;this.src='posters/black-mirror.jpg'">
+<div>
+<p class="kick">Our example</p>
+<h3>Black Mirror, “Nosedive” <span>(2016)</span></h3>
+<p class="stars" aria-label="4.2 out of 5 stars">★★★★<i>★</i></p>
+<ul class="pts">
+<li><b>01</b><span>Everyone rates everyone, 1 to 5 stars.</span></li>
+<li><b>02</b><span>Your score decides your flat, your flights, your friends.</span></li>
+<li><b>03</b><span>No new physics. Just today’s ratings, one step further.</span></li>
+</ul>
+</div>
+</div>
+
+<p class="stmt">Plausible isn’t a prediction. It’s a <em>rehearsal.</em></p>
+
+<div class="busbox" style="position:relative">
+<p class="ask">What if summers hit 40°C?</p>
+<div class="bus" data-m="cold sq" role="img" aria-label="The bus turns icy blue in a 40 degree heatwave and fills with more passengers">
+<span class="sun" aria-hidden="true">40°C</span>
+<div class="bd"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span><span class="win x"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span><span class="win x"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span></div><div class="door"></div><div class="stripe"></div><div class="snow" aria-hidden="true"><b style="left:8%;top:62%">❄</b><b style="left:28%;top:64%">❄</b><b style="left:48%;top:62%">❄</b><b style="left:68%;top:64%">❄</b></div></div>
+<span class="wh a"></span><span class="wh b"></span>
+</div>
+<div class="tog" role="group" aria-label="Show the bus"><button data-v="0" class="on">Today</button><button data-v="1">What if?</button></div>
+<p class="ans">Then your bus becomes a fridge on wheels.<span>People ride it just to cool down.</span></p>
+</div>
+</section>
+
+<section class="pz" id="possible" aria-label="Possible futures">
+<p class="kick">03 · Possible · might</p>
+<h2 class="big">What <em>might</em> happen.</h2>
+<p class="bq">“The skill here is making links between today’s world and the suggested one.” <b>Dunne &amp; Raby, p. 4</b></p>
+
+<ul class="ptr">
+<li><span class="n">01</span><span class="h">Almost nothing is impossible.</span><span class="s">Michio Kaku, <i>Physics of the Impossible</i>. Political, social, economic, cultural change: all possible, just hard to picture the way there.</span></li>
+<li><span class="n">02</span><span class="h">Rule one: scientifically possible.</span><span class="s">Science must not say no.</span></li>
+<li><span class="n">03</span><span class="h">Rule two: a path from today.</span><span class="s">A believable chain of events, even an invented one, so people can link it to their own world.</span></li>
+<li><span class="n">04</span><span class="h">The home of speculative culture.</span><span class="s">Writing, cinema, science fiction. Experts help, “not to prevent the impossible but to make it acceptable” (David Kirby).</span></li>
+</ul>
+
+<div class="two">
+<span class="big2">2</span>
+<div><p class="t">Only two things are truly impossible, says Kaku.</p><p class="s">A machine that runs forever (perpetual motion), and seeing the future (precognition). Everything else is possible.</p></div>
+</div>
+
+<div class="wx np">
+<div><p class="t"><span>Possible</span>Living on Mars. Very hard, but science doesn’t say no.</p></div>
+<div><p class="t"><span>Impossible</span>A machine that runs forever.</p></div>
+</div>
+</section>
+
+<section class="pz pl2" aria-label="Possible: our example">
+<p class="kick">Our example</p>
+<figure class="wide"><img src="art/interstellar.jpg" alt="Interstellar: two astronauts wading through shallow water on Miller’s planet, their ship behind them"><figcaption>Miller’s planet, where one hour is seven years on Earth</figcaption></figure>
+<div class="fhead">
+<h3>Interstellar <span>(2014)</span></h3>
+<ul class="pts">
+<li><b>01</b><span>A real physicist, Kip Thorne, checked the science.</span></li>
+<li><b>02</b><span>On this planet, 1 hour = 7 years on Earth. Real physics: strong gravity slows time.</span></li>
+<li><b>03</b><span>Thorne later won the 2017 Nobel Prize in Physics. The expert made the possible believable.</span></li>
+</ul>
+</div>
+
+<p class="stmt">Almost nothing is impossible. The hard part is <em>the path.</em></p>
+
+<div class="busbox">
+<p class="ask">What if the bus could split?</p>
+<div class="bus podbus" data-m="split" role="img" aria-label="A bus made of four sections splits into four small pods that drive off in different directions"><div class="pod"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span></div></div><div class="pod"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span></div></div><div class="pod"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span></div></div><div class="pod"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span></div><div class="door"></div></div></div>
+<div class="tog" role="group" aria-label="Show the bus"><button data-v="0" class="on">Today</button><button data-v="1">What if?</button></div>
+<p class="ans">At the last stop it breaks into pods.<span>Each one drives you to your own door.</span></p>
+</div>
+</section>
+
+<section class="pz" id="preferable" aria-label="Preferable futures">
+<p class="kick">04 · Preferable · want</p>
+<h2 class="big">What we <em>want.</em></h2>
+<p class="bq">“What does preferable mean, for whom, and who decides?” <b>Dunne &amp; Raby, p. 4</b></p>
+
+<div class="callback">
+<div class="lane0">Want lane: empty</div>
+<div><p class="t">Remember the empty lane?</p><p class="s">Cinema rarely imagines a future we would want. And when it does show a perfect world, there is always a catch: perfect for whom?</p></div>
+</div>
+
+<ul class="ptr">
+<li><span class="n">01</span><span class="h">It overlaps probable and plausible.</span><span class="s">The future we want, inside what is likely and what could be.</span></li>
+<li><span class="n">02</span><span class="h">Today, government and industry decide.</span><span class="s">We take part as consumers and voters, but it is “a limited one.”</span></li>
+<li><span class="n">03</span><span class="h">Futures as tools.</span><span class="s">Richard Barbrook: futures often justify the present “in the interests of a powerful minority.”</span></li>
+<li><span class="n">04</span><span class="h">Design that opens debate.</span><span class="s">Not designers deciding for everyone, but groups deciding together. More on this at the end.</span></li>
+</ul>
+
+<div class="story">
+<p class="but">Who decides? A real story</p>
+<h3>A car company showed America its future.</h3>
+<ol class="tl3">
+<li><b>1939</b><span>General Motors’ Futurama at the New York World’s Fair: highways and cars everywhere.</span></li>
+<li><b>Millions</b><span>Visitors queue for hours to see “the world of tomorrow.”</span></li>
+<li><b>1956</b><span>The Federal-Aid Highway Act. America builds something very like it.</span></li>
+</ol>
+<p class="chk">A preferable future, chosen by a car company.</p>
+</div>
+</section>
+
+<section class="pz pl2" aria-label="Preferable: our example">
+<p class="kick">Our example</p>
+<div class="barb" id="barb">
+<div class="ph"><img src="art/barbie.jpg" alt="Stills from Barbie (2023)" onerror="this.outerHTML='<div class=&quot;pinkpanel&quot;><b id=&quot;pkTitle&quot;>Barbieland</b><span id=&quot;pkSub&quot;>Every day is the best day ever.</span></div>'"></div>
+<div>
+<h3>Barbie <span>(2023)</span></h3>
+<div class="forwho"><p>Perfect for:</p><div class="tog" role="group" aria-label="Perfect for whom"><button data-w="b" class="on">Barbies</button><button data-w="k">Kens</button></div></div>
+<p class="wtxt" id="wtxt" aria-live="polite">Barbieland: pink, sunny, every day the best day. For the Barbies.</p>
+<ul class="pts">
+<li><b>01</b><span>Barbieland is perfect, for the Barbies. The Kens are an afterthought.</span></li>
+<li><b>02</b><span>The Kens take over. Now it’s perfect for them.</span></li>
+<li><b>03</b><span>Same world, different winner. Preferable is always for someone.</span></li>
+</ul>
+</div>
+</div>
+
+<p class="stmt">If we don’t imagine the future we want, someone else will <em>sell us theirs.</em></p>
+
+<div class="busbox">
+<p class="ask">What if the bus had a quiet carriage and a karaoke carriage?</p>
+<div class="bus vbus" role="img" aria-label="A bus split in two: a quiet half and a karaoke half with passengers bopping to music">
+<span class="shh" aria-hidden="true">shh…</span><span class="notes" aria-hidden="true">♪ ♫ ♪</span>
+<div class="bd"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span><span class="dv"></span><span class="win k"><i></i></span><span class="win k"><i></i></span><span class="win k"><i></i></span><span class="win k"><i></i></span></div><div class="labs"><span>QUIET</span><span>KARAOKE</span></div><div class="door"></div></div>
+<span class="wh a"></span><span class="wh b"></span>
+</div>
+<p class="ans">Your vote: which carriage do you want?<span>Whatever wins, half the room loses. Preferable for whom?</span></p>
+<div class="votes"><button data-k="q">Quiet <b id="vq">0</b></button><button data-k="k">Karaoke <b id="vk">0</b></button><button class="rs" id="vr">Reset</button></div>
+</div>
+</section>
+
+<section class="fx" id="fantasy" aria-label="Fantasy">
+<div class="sky" id="sky" aria-hidden="true"></div><span class="shoot" aria-hidden="true"></span>
+<span class="spk" style="left:22%;top:30%;font-size:30px;animation-delay:0.0s" aria-hidden="true">✦</span><span class="spk" style="left:76%;top:26%;font-size:40px;animation-delay:0.6s" aria-hidden="true">✦</span><span class="spk" style="left:30%;top:64%;font-size:22px;animation-delay:1.1s" aria-hidden="true">✦</span><span class="spk" style="left:70%;top:62%;font-size:26px;animation-delay:0.3s" aria-hidden="true">✦</span><span class="spk" style="left:50%;top:18%;font-size:18px;animation-delay:0.9s" aria-hidden="true">✦</span>
+<p class="kick">05 · Fantasy · make-believe</p>
+<h2 class="word">Fantasy</h2>
+<p class="sub">A world of its own.</p>
+<p class="bq">“An area we have little interest in.” <b>Dunne &amp; Raby, p. 4</b></p>
+<p class="list">Fairy tales · goblins · superheroes · space opera</p>
+<svg class="castle" viewBox="0 0 560 230" aria-hidden="true"><g fill="#0b1640"><rect x="60" y="120" width="440" height="110"/><rect x="40" y="90" width="50" height="140"/><rect x="470" y="90" width="50" height="140"/><polygon points="34,92 65,30 96,92"/><polygon points="464,92 495,30 526,92"/><rect x="150" y="70" width="60" height="160"/><rect x="350" y="70" width="60" height="160"/><polygon points="144,72 180,8 216,72"/><polygon points="344,72 380,8 416,72"/><rect x="240" y="40" width="80" height="190"/><polygon points="232,42 280,-30 328,42"/><rect x="262" y="170" width="36" height="60" rx="18"/></g><g fill="#ffd98a"><rect x="58" y="120" width="10" height="16" rx="5"/><rect x="492" y="120" width="10" height="16" rx="5"/><rect x="174" y="110" width="12" height="20" rx="6"/><rect x="374" y="110" width="12" height="20" rx="6"/><rect x="273" y="80" width="14" height="24" rx="7"/></g></svg>
+</section>
+
+<section class="pz" aria-label="Fantasy: what the book says">
+
+<ul class="ptr">
+<li><span class="n">01</span><span class="h">Beyond possible, outside every cone.</span><span class="s">On our cone diagram: make-believe.</span></li>
+<li><span class="n">02</span><span class="h">Its own world.</span><span class="s">“Very few if any links to the world we live in.”</span></li>
+<li><span class="n">03</span><span class="h">Valuable, as entertainment.</span><span class="s">But for the authors, “too removed from how the world is.”</span></li>
+<li><span class="n">04</span><span class="h">Its own rules.</span><span class="s">Magic, not physics: it never has to work in our world.</span></li>
+</ul>
+
+<div class="paths" aria-label="How each future connects to today">
+<span class="lab0">The road from today</span>
+<div class="row"><span class="nm">Probable</span><span class="trk"><span class="ln"></span></span><span class="tx">Today, continued.</span></div>
+<div class="row"><span class="nm">Plausible</span><span class="trk"><span class="ln"></span></span><span class="tx">A “what if” from today.</span></div>
+<div class="row"><span class="nm">Possible</span><span class="trk"><span class="ln"></span></span><span class="tx">Needs a path from today.</span></div>
+<div class="row"><span class="nm">Preferable</span><span class="trk"><span class="ln"></span></span><span class="tx">Chosen, starting today.</span></div>
+<div class="row f"><span class="nm">Fantasy</span><span class="trk"><span class="ln"></span></span><span class="tx">No path at all.</span></div>
+</div>
+</section>
+
+<section class="pz pl2" aria-label="Fantasy: our example">
+<p class="kick" style="color:#c4705b">Our example</p>
+<div class="film">
+<img src="art/harry-potter.jpg" alt="Harry Potter stills: Harry in a dark forest, Voldemort, and their wands locked in a green beam of light">
+<div>
+<h3>Harry Potter <span>(2001–2011)</span></h3>
+<ul class="pts">
+<li><b>01</b><span>Wizards, spells, wands and flying broomsticks.</span></li>
+<li><b>02</b><span>Even goblins, running Gringotts bank: straight from the book’s list.</span></li>
+<li><b>03</b><span>Loved by millions. But no path from our world: no letter from Hogwarts is coming.</span></li>
+</ul>
+</div>
+</div>
+
+<p class="stmt">Fantasy is an escape. Speculation is <em style="color:#c4705b">a question.</em></p>
+
+<div class="busbox fbus">
+<p class="ask">What if the bus grew wings?</p>
+<div class="bus" data-m="fly" role="img" aria-label="The bus grows two white wings, flaps them and lifts off the ground"><span class="wing l"><svg viewBox="0 0 170 100" aria-hidden="true"><path d="M168 98C150 60 110 20 8 4c22 14 26 22 22 30 18 0 28 6 30 14 16-2 28 4 30 12 14-2 26 6 26 16 14-2 26 6 24 20z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg></span><span class="wing r"><svg viewBox="0 0 170 100" aria-hidden="true"><path d="M168 98C150 60 110 20 8 4c22 14 26 22 22 30 18 0 28 6 30 14 16-2 28 4 30 12 14-2 26 6 26 16 14-2 26 6 24 20z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg></span><div class="bd"><div class="wins"><span class="win"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span><span class="win"><i></i></span></div><div class="door"></div><div class="stripe"></div></div><span class="wh a"></span><span class="wh b"></span></div>
+<span class="shd" aria-hidden="true"></span>
+<div class="tog" role="group" aria-label="Show the bus"><button data-v="0" class="on">Today</button><button data-v="1">What if?</button></div>
+<p class="ans">It flaps its wings and takes off.<span>No engineer, no physics, no path from today. Just wings.</span></p>
+</div>
+</section>
+
+<section class="fin" id="buses" aria-label="One bus, five futures">
+<p class="kick">Recap</p>
+<h2 class="big">One bus. <em>Five futures.</em></h2>
+<div class="bc" id="busCone">
+<svg viewBox="0 0 1140 620" role="img" aria-label="The cone diagram with a bus in each cone: narrower seats in probable, a fridge bus in plausible, pods in possible, a quiet and karaoke bus in preferable, and a winged bus floating outside every cone.">
+<polygon class="cp" data-k="possible" points="90,310 900,30 900,590" fill="#f1f1f1"/>
+<polygon class="cp" data-k="plausible" points="90,310 900,130 900,520" fill="#e0e0e0"/>
+<polygon class="cp" data-k="probable" points="90,310 900,250 900,400" fill="#bdbdbd"/>
+<polygon class="cp" data-k="preferable" points="90,310 720,172 736,298" fill="#c4705b" fill-opacity=".55"/>
+<circle cx="90" cy="310" r="10" fill="#111"/>
+<text class="cl ck" data-k="possible" x="920" y="46">Possible</text><text class="cl ck" data-k="plausible" x="920" y="150">Plausible</text><text class="cl ck" data-k="probable" x="920" y="330">Probable</text><text class="cl p ck" data-k="preferable" x="560" y="170">Preferable</text><text class="cl f ck" data-k="fantasy" x="150" y="80">Fantasy</text><text class="cl" x="40" y="352">Now</text>
+<g class="b" data-k="probable" style="--d:.2s"><rect x="700" y="290" width="120" height="46" rx="8" fill="#1d3cff" stroke="#111" stroke-width="3"/><rect x="708.0" y="297" width="8.9" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="720.9" y="297" width="8.9" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="733.7" y="297" width="8.9" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="746.6" y="297" width="8.9" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="759.4" y="297" width="8.9" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="772.3" y="297" width="8.9" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="785.1" y="297" width="8.9" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="804" y="296" width="10" height="32" fill="#fff" stroke="#111" stroke-width="2"/><rect x="708" y="320" width="90" height="4" rx="2" fill="#fff"/><circle cx="724" cy="336" r="9" fill="#111" stroke="#fff" stroke-width="4"/><circle cx="790" cy="336" r="9" fill="#111" stroke="#fff" stroke-width="4"/><text class="bl" x="700" y="368">Narrower seats</text></g><g class="b" data-k="plausible" style="--d:.6s"><rect x="760" y="400" width="120" height="46" rx="8" fill="#9fd2ff" stroke="#111" stroke-width="3"/><rect x="768.0" y="407" width="11.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="783.0" y="407" width="11.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="798.0" y="407" width="11.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="813.0" y="407" width="11.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="828.0" y="407" width="11.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="843.0" y="407" width="11.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="864" y="406" width="10" height="32" fill="#fff" stroke="#111" stroke-width="2"/><rect x="768" y="430" width="90" height="4" rx="2" fill="#fff"/><circle cx="784" cy="446" r="9" fill="#111" stroke="#fff" stroke-width="4"/><circle cx="850" cy="446" r="9" fill="#111" stroke="#fff" stroke-width="4"/><text x="772" y="438" class="sn">❄</text><text x="802" y="438" class="sn">❄</text><text x="832" y="438" class="sn">❄</text><text class="bl" x="760" y="478">A fridge on wheels</text></g><g class="b" data-k="possible" style="--d:1s"><g transform="rotate(-8 754 106)"><rect x="740" y="94" width="28" height="22" rx="5" fill="#1d3cff" stroke="#111" stroke-width="2.5"/><rect x="745" y="98" width="18" height="8" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="754" cy="116" r="5" fill="#111" stroke="#fff" stroke-width="2"/></g><g transform="rotate(5 788 116)"><rect x="774" y="104" width="28" height="22" rx="5" fill="#1d3cff" stroke="#111" stroke-width="2.5"/><rect x="779" y="108" width="18" height="8" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="788" cy="126" r="5" fill="#111" stroke="#fff" stroke-width="2"/></g><g transform="rotate(-5 822 100)"><rect x="808" y="88" width="28" height="22" rx="5" fill="#1d3cff" stroke="#111" stroke-width="2.5"/><rect x="813" y="92" width="18" height="8" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="822" cy="110" r="5" fill="#111" stroke="#fff" stroke-width="2"/></g><g transform="rotate(8 856 112)"><rect x="842" y="100" width="28" height="22" rx="5" fill="#1d3cff" stroke="#111" stroke-width="2.5"/><rect x="847" y="104" width="18" height="8" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="856" cy="122" r="5" fill="#111" stroke="#fff" stroke-width="2"/></g><text class="bl" x="740" y="146">Splits into pods</text></g><g class="b" data-k="preferable" style="--d:1.4s"><rect x="470" y="228" width="110" height="40" rx="8" fill="#1d3cff" stroke="#111" stroke-width="3"/><rect x="478.0" y="235" width="16.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="498.0" y="235" width="16.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="518.0" y="235" width="16.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="538.0" y="235" width="16.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="564" y="234" width="10" height="32" fill="#fff" stroke="#111" stroke-width="2"/><rect x="478" y="258" width="80" height="4" rx="2" fill="#fff"/><circle cx="494" cy="268" r="9" fill="#111" stroke="#fff" stroke-width="4"/><circle cx="550" cy="268" r="9" fill="#111" stroke="#fff" stroke-width="4"/><line x1="520" y1="228" x2="520" y2="262" stroke="#111" stroke-width="3"/><text x="545" y="222" class="sn2">♪♫</text><text class="bl" x="470" y="300">Quiet or karaoke?</text></g><g class="b fly" data-k="fantasy" style="--d:1.8s"><path d="M44 26C38 14 26 6 2 2c6 4 7 7 6 9 5 0 8 2 8 4 4 0 8 1 8 4 4 0 7 2 7 5 4 0 8 2 7 6z" transform="translate(196 92)" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M44 26C38 14 26 6 2 2c6 4 7 7 6 9 5 0 8 2 8 4 4 0 8 1 8 4 4 0 7 2 7 5 4 0 8 2 7 6z" transform="translate(300 92) scale(-1 1)" fill="#fff" stroke="#111" stroke-width="2.5"/><rect x="190" y="118" width="120" height="46" rx="8" fill="#1d3cff" stroke="#111" stroke-width="3"/><rect x="198.0" y="125" width="14.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="216.0" y="125" width="14.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="234.0" y="125" width="14.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="252.0" y="125" width="14.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="270.0" y="125" width="14.0" height="16" rx="2" fill="#fff" stroke="#111" stroke-width="2"/><rect x="294" y="124" width="10" height="32" fill="#fff" stroke="#111" stroke-width="2"/><rect x="198" y="148" width="90" height="4" rx="2" fill="#fff"/><circle cx="214" cy="164" r="9" fill="#111" stroke="#fff" stroke-width="4"/><circle cx="280" cy="164" r="9" fill="#111" stroke="#fff" stroke-width="4"/><text class="bl f" x="190" y="196">It grows wings</text></g>
+</svg>
+<div class="bcp">
+<div class="keys" id="bcKeys"><button class="key" data-k="probable">Probable</button><button class="key" data-k="plausible">Plausible</button><button class="key" data-k="possible">Possible</button><button class="key" data-k="preferable">Preferable</button><button class="key" data-k="fantasy">Fantasy</button></div>
+<div id="bcTxt" aria-live="polite"><p class="bt">Click a word to light up its bus.</p><p class="bx">Then see how its cone overlaps the others.</p></div>
+</div>
+
+</div>
+</section>
+
+<section class="pz why" id="why" aria-label="Why speculate">
+<p class="kick">Why speculate?</p>
+<h2 class="big">Not to predict. <em>To open up.</em></h2>
+<p class="bq">“This is the bit we are interested in.” <b>Dunne &amp; Raby, p. 6</b></p>
+
+<ul class="ptr">
+<li><span class="n">01</span><span class="h">Open up, don’t predict.</span><span class="s">Design makes many possible futures, to discuss, debate and choose from together.</span></li>
+<li><span class="n">02</span><span class="h">Not for everyone, with everyone.</span><span class="s">Designers work with ethicists, political scientists, economists. The futures spark public debate.</span></li>
+<li><span class="n">03</span><span class="h">What design gives the experts.</span><span class="gvs"><span class="gv"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="15" width="18" height="13" rx="2" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 15v-4a5 5 0 0 1 9.6-2" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Permission to imagine</b></span><span class="gv"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 27 10v12L16 28 5 22V10z M5 10l11 6 11-6 M16 16v12" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>A form you can see</b></span><span class="gv"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 6l11 9 M8 13v14h16V13 M13 27v-7h6v7" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>An everyday setting</b></span><span class="gv"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h16v10H10l-4 4v-4H4z M24 12h4v10h-2v4l-4-4h-8v-3" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>A platform to keep going</b></span></span></li>
+<li><span class="n">04</span><span class="h">Reality becomes malleable.</span><span class="s">What we set in place today makes good futures more likely, and spots bad ones early.</span></li>
+</ul>
+
+<div class="tilt" id="tilt">
+<svg viewBox="0 0 1140 620" role="img" aria-label="The cone diagram. The probable cone tilts up towards the preferable cone.">
+<polygon points="90,310 900,30 900,590" fill="#f1f1f1"/>
+<polygon points="90,310 900,130 900,520" fill="#e0e0e0"/>
+<polygon points="90,310 720,172 736,298" fill="#c4705b" fill-opacity=".55"/>
+<polygon class="ghost" points="90,310 900,250 900,400" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="8 7"/><g class="pg"><polygon points="90,310 900,250 900,400" fill="#1d3cff" fill-opacity=".28" stroke="#1d3cff" stroke-width="3"/><text x="760" y="334">Probable</text></g>
+<circle cx="90" cy="310" r="10" fill="#111"/>
+<text class="tl" x="920" y="46">Possible</text><text class="tl" x="920" y="150">Plausible</text><text class="tl p" x="560" y="170">Preferable</text><text class="tl" x="40" y="352">Now</text>
+</svg>
+<div class="tog" role="group" aria-label="Show the cone"><button data-t="0" class="on">If nobody imagines</button><button data-t="1">If we speculate</button></div>
+<p class="tcap">We can’t move the cones by predicting. We can tilt them by what we do today.</p>
+</div>
+
+<p class="stmt">We can’t predict the future. But we can <em>tilt it.</em></p>
+
+<div class="callback">
+<div class="lane0 v"><span>Quiet <b id="wq">0</b></span><span>Karaoke <b id="wk">0</b></span></div>
+<div><p class="t">You already did this.</p><p class="s">The quiet-or-karaoke vote: a room of people deciding its preferable future together. That is the method.</p></div>
+</div>
+</section>
+
+<section class="pz concl" id="conclusion" aria-label="Conclusion">
+<p class="kick">Conclusion</p>
+<h2 class="big">Three things <em>to take home.</em></h2>
+<ol class="three">
+<li><span class="n">01</span><div><span class="h">Futures come in cones.</span><span class="s">Probable, plausible, possible, preferable. And fantasy, outside them all.</span></div></li>
+<li><span class="n">02</span><div><span class="h">Most design, and most cinema, stays in probable.</span><span class="s">The want lane is empty.</span></div></li>
+<li><span class="n">03</span><div><span class="h">Speculative design doesn’t predict.</span><span class="s">It opens up preferable futures for debate, and tilts the odds.</span></div></li>
+</ol>
+<div class="home">
+<p class="l">Next time you watch a film about the future, ask:</p>
+<div class="qs"><span>Which cone?</span><span>Preferable <em>for whom?</em></span></div>
+</div>
+</section>
+
+<section class="end" id="ask">
+<blockquote>“…loosen, even just a bit, reality’s grip on our imagination.”</blockquote>
+<cite>Dunne &amp; Raby, Speculative Everything</cite>
+<p class="q2">If the preferable lane is empty, who is imagining the futures we would want? And who decides which one we get?</p>
+</section>
+
+<section class="wif" id="whatif" aria-label="Final question">
+<p class="kick">Your card · your world</p>
+<h2 class="wq">What if cameras in your world stopped capturing photographs? <em>What would they capture instead?</em></h2>
+<div class="pat"><span class="lb">Start your answer with</span><p>“In my world, every time a camera clicked…”</p></div>
+<p class="exl">Possible endings</p>
+<ul class="ex"><li>…a new cat appeared.</li><li>…someone’s most embarrassing moment was revealed.</li><li>…the camera captured a parallel universe.</li><li>…one random object disappeared.</li><li>…everyone in the picture turned into a potato.</li></ul>
+</section>
+
+</main>
+
+<script>
+{
+const F=[
+{id:'contagion',t:'Contagion',l:'likely',r:'A pandemic carried by ordinary life. Ten years later, it happened.'},
+{id:'parasite',t:'Parasite',l:'likely',r:'Nothing invented at all: the gap between rich and poor, as it already is.'},
+{id:'fall',t:'Fall',l:'likely',r:'Risking your life for followers is already in the news.'},
+{id:'squid-game',t:'Squid Game',l:'could',r:'Debt and desperation pushed to the extreme. Today’s rules, turned up.'},
+{id:'black-mirror',t:'Black Mirror',l:'could',r:'Today’s screens and ratings, one small step further.'},
+{id:'the-platform',t:'The Platform',l:'could',r:'Inequality built as a tower: a system we could build if we kept going.'},
+{id:'obsession',t:'Obsession',l:'could',r:'Obsessive love is real. How far the film pushes it is the debate.'},
+{id:'intersteller',t:'Interstellar',l:'might',r:'Physics allows it. We just don’t have the road from here yet.'},
+{id:'jurassic-world',t:'Jurassic World',l:'might',r:'De-extinction has started (gene-edited “dire wolves”, 2025). Dinosaurs, not yet.'},
+{id:'the-matrix',t:'The Matrix',l:'might',r:'A simulated world. Science hasn’t ruled it out; we are very far from it.'},
+{id:'avatar',t:'Avatar',l:'might',r:'Mining another planet, living in another body. Possible in theory.'},
+{id:'harry-potter',t:'Harry Potter',l:'fantasy',r:'Magic. No road from here to there.'},
+{id:'game-of-thrones',t:'Game of Thrones',l:'fantasy',r:'Dragons, and a world that was never ours.'},
+{id:'bird-box',t:'Bird Box',l:'fantasy',r:'Unseen creatures with no science behind them.'},
+{id:'final-destination',t:'Final Destination',l:'fantasy',r:'The accidents are real. The premonition is precognition, which the authors call impossible.'}
+];
+const L=[
+{k:'likely',w:'Likely',p:'Probable',d:'What happens if nothing big changes.'},
+{k:'could',w:'Could',p:'Plausible',d:'What could happen, if things tilt a certain way.'},
+{k:'might',w:'Might',p:'Possible',d:'What science allows, if there is a road from here.'},
+{k:'want',w:'Want',p:'Preferable',d:'What we would choose. Who gets to choose?'},
+{k:'fantasy',w:'Make-believe',p:'Outside the cones',d:'No road from here to there.'}
+];
+const src=id=>'posters/'+id+'.jpg';
+const byId=Object.fromEntries(F.map(f=>[f.id,f]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* scene 1: stop-motion reel */
+const reel=document.getElementById('reel');
+reel.innerHTML=[0,1,2,3,4].map(i=>`<div class="fr"><img alt="" src="${src(F[i*3].id)}"><span class="ct">${String(i+1).padStart(2,'0')}</span></div>`).join('');
+F.forEach(f=>{const im=new Image();im.src=src(f.id)});
+const frs=[...reel.querySelectorAll('.fr')];
+let tick=0;
+function step(){
+  tick++;
+  frs.forEach((fr,i)=>{
+    const f=F[(tick+i*3)%F.length];
+    const im=fr.querySelector('img');
+    im.src=src(f.id);im.alt=f.t+' poster';
+    if(!reduce){const dx=(Math.random()*4-2).toFixed(1),r=(Math.random()*1.2-.6).toFixed(2);im.style.transform=`translate(${dx}px,0) rotate(${r}deg) scale(1.03)`}
+  });
+}
+setInterval(step,reduce?2200:360);
+
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('open'),250));
+setTimeout(()=>document.querySelectorAll('.lb').forEach(e=>e.remove()),1800);
+
+/* scene 2: sorting table */
+const pool=document.getElementById('pool'),lanes=document.getElementById('lanes'),cap=document.getElementById('cap');
+lanes.innerHTML=L.map(l=>`<div class="lane ${l.k==='fantasy'?'fantasy':''}" data-k="${l.k}"><header role="button" tabindex="0" aria-label="Move the selected poster to ${l.w}"><span class="w">${l.w}</span><span class="p">${l.p}</span><span class="d">${l.d}</span></header><div class="slots" data-k="${l.k}"></div></div>`).join('');
+const cards={};
+F.forEach(f=>{
+  const b=document.createElement('button');
+  b.className='pc';b.dataset.id=f.id;b.setAttribute('aria-label',f.t);
+  b.innerHTML=`<img alt="" src="${src(f.id)}">`;
+  cards[f.id]=b;
+});
+let place={},sel=null,revealed=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function holder(k){return k==='pool'?pool:lanes.querySelector(`.slots[data-k="${k}"]`)}
+function empties(){
+  lanes.querySelectorAll('.slots').forEach(s=>{
+    s.querySelector('.empty')?.remove();
+    if(!s.querySelector('.pc')){
+      const e=document.createElement('p');
+      const want=s.dataset.k==='want'&&revealed;
+      e.className='empty'+(want?' big':'');
+      e.textContent=want?'Empty. Not one of these fifteen stories imagines a future we would want. Why is that?':'Drop a poster here.';
+      s.appendChild(e);
+    }
+  });
+}
+function move(id,k,delay=0){
+  const c=cards[id],first=c.getBoundingClientRect();
+  place[id]=k;
+  const h=holder(k);h.insertBefore(c,h.querySelector('.empty'));
+  empties();
+  if(reduce)return;
+  const last=c.getBoundingClientRect();
+  const dx=first.left-last.left,dy=first.top-last.top,s=first.width/(last.width||1);
+  if(!first.width)return;
+  c.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`},{transform:'none'}],{duration:720,delay,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+}
+function show(id){
+  const f=byId[id],k=place[id],ln=L.find(l=>l.k===k);
+  cap.className='cap';
+  cap.innerHTML=`<img alt="" src="${src(id)}"><div><p class="t"></p><p class="r"></p></div>`;
+  cap.querySelector('.t').textContent=f.t+(ln?' · '+ln.w+' ('+ln.p+')':' · not sorted yet');
+  cap.querySelector('.r').textContent=revealed?f.r:'Where would you put it? Reveal a reading to compare.';
+}
+function select(id){
+  if(sel)cards[sel].classList.remove('sel');
+  sel=sel===id?null:id;
+  if(sel){cards[sel].classList.add('sel');show(sel)}
+}
+function start(){
+  revealed=false;
+  shuffle(F.map(f=>f.id)).forEach((id,i)=>move(id,'pool',i*30));
+  empties();
+}
+F.forEach(f=>{place[f.id]='pool';pool.appendChild(cards[f.id])});
+shuffle([...pool.children]).forEach(c=>pool.appendChild(c));
+empties();
+
+pool.addEventListener('click',e=>{const c=e.target.closest('.pc');if(c)select(c.dataset.id)});
+lanes.addEventListener('click',e=>{
+  const c=e.target.closest('.pc');if(c){select(c.dataset.id);return}
+  const ln=e.target.closest('.lane');
+  if(ln&&sel){const id=sel;move(id,ln.dataset.k);show(id)}
+});
+lanes.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('header')&&sel){e.preventDefault();const id=sel;move(id,e.target.closest('.lane').dataset.k);show(id)}
+});
+
+/* pointer drag (mouse and touch) */
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  const c=e.target.closest('.pc');if(!c||e.button>0)return;
+  drag={c,id:c.dataset.id,x:e.clientX,y:e.clientY,ghost:null,moved:false};
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<8)return;
+  if(!drag.moved){
+    drag.moved=true;
+    const r=drag.c.getBoundingClientRect();
+    const g=drag.c.cloneNode(true);
+    Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',zIndex:60,pointerEvents:'none',transform:'rotate(-3deg)',boxShadow:'0 18px 40px rgba(0,0,0,.3)'});
+    document.body.appendChild(g);drag.ghost=g;drag.ox=r.left;drag.oy=r.top;
+    drag.c.classList.add('dragging');
+  }
+  drag.ghost.style.left=(drag.ox+dx)+'px';drag.ghost.style.top=(drag.oy+dy)+'px';
+  lanes.querySelectorAll('.lane').forEach(l=>l.classList.remove('drop'));
+  const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('.lane');
+  if(over)over.classList.add('drop');
+});
+document.addEventListener('pointerup',e=>{
+  if(!drag)return;
+  const d=drag;drag=null;
+  if(!d.moved)return;
+  d.ghost.remove();d.c.classList.remove('dragging');
+  lanes.querySelectorAll('.lane').forEach(l=>l.classList.remove('drop'));
+  const over=document.elementFromPoint(e.clientX,e.clientY);
+  const ln=over?.closest('.lane'),pl=over?.closest('.pool');
+  if(ln){move(d.id,ln.dataset.k);show(d.id)}else if(pl){move(d.id,'pool')}
+  d.c.addEventListener('click',ev=>ev.stopPropagation(),{once:true,capture:true});
+});
+
+document.getElementById('reveal').addEventListener('click',()=>{
+  revealed=true;
+  F.forEach((f,i)=>move(f.id,f.l,i*110));
+  empties();
+  if(sel)show(sel);else{cap.className='cap blank';cap.textContent='Tap any poster to read why it sits where it does.'}
+  setTimeout(()=>document.querySelector('.lane[data-k="want"]').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),F.length*110+500);
+});
+/* tools */
+const T=[
+{n:'Fictional worlds',f:'Literature and cinema',e:'Lewis Carroll, Alice in Wonderland (1865; Tim Burton’s film, 2010)',w:'A whole world with its own logic: shrink, grow, argue with a cat. You learn the rules by walking around inside them.',s:'art/alice.jpg',a:'Alice in Wonderland film poster'},
+{n:'What-if scenarios',f:'Design',e:'Dunne & Raby, United Micro Kingdoms (2013)',w:'What if England split into four regions, each betting on a different politics and technology?',s:'art/umk.jpg',a:'Coloured vehicle models from United Micro Kingdoms in a museum case'},
+{n:'Cautionary tales',f:'Design',e:'Superflux, Mitigation of Shock (2017)',w:'A London flat around 2050, adapted to food shortage. A warning you can walk into.',s:'art/mitigation-of-shock.jpg',a:'A family in a flat growing food under purple light'},
+{n:'Thought experiments',f:'Ethics',e:'Philippa Foot, the trolley problem (1967)',w:'Would you pull a lever to save five and kill one? Never built, only thought.',s:'art/trolley.jpg',a:'Sketch of a tram heading toward five people, with a person at a lever that would switch it toward one',fit:1},
+{n:'Counterfactuals',f:'Literature',e:'Philip K. Dick, The Man in the High Castle (1962)',w:'What if the other side had won the Second World War? A rewritten past, used to look at the present.',s:'art/high-castle.jpg',a:'Title from the first edition cover of The Man in the High Castle',fit:1}
+];
+const track=document.getElementById('track'),rail=document.getElementById('rail'),row3=document.getElementById('row3'),cap3=document.getElementById('cap3'),cnt3=document.getElementById('cnt3');
+track.style.setProperty('--n',T.length);
+rail.innerHTML=T.map((t,i)=>`<button class="tile${t.fit?' fit':''}" data-i="${i}" aria-label="${t.n}"><img alt="${t.a}" src="${t.s}"></button>`).join('');
+let ti=-1;
+function geom(){const W=row3.clientWidth,H=row3.clientHeight,g=Math.max(16,W*.03),max=W*(W<600?.72:.42);const ws=[...rail.children].map(b=>{const im=b.firstChild,r=im.naturalWidth?im.naturalWidth/im.naturalHeight:4/3,w=Math.min(H*r,max);b.style.width=w+'px';b.style.height=(w/r)+'px';return w});rail.style.setProperty('--g',g+'px');return{W,ws,g}}
+function showTool(i){
+  i=Math.max(0,Math.min(T.length-1,i));
+  const {W,ws,g}=geom();let x=0;for(let k=0;k<i;k++)x+=ws[k]+g;
+  rail.style.transform=`translateX(${W/2-(x+ws[i]/2)}px)`;
+  if(i===ti)return;ti=i;
+  rail.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  const t=T[i];
+  cap3.innerHTML='<h3 class="tname swap"></h3><p class="tmeta swap"></p><p class="tex swap"></p><p class="tline swap"></p>';
+  cap3.querySelector('.tname').textContent=t.n;cap3.querySelector('.tmeta').textContent=t.f;
+  cap3.querySelector('.tex').textContent=t.e;cap3.querySelector('.tline').textContent=t.w;
+  cnt3.textContent=(i+1)+' / '+T.length;
+}
+function fromScroll(){
+  const r=track.getBoundingClientRect(),span=track.offsetHeight-innerHeight;
+  const p=Math.max(0,Math.min(.9999,-r.top/Math.max(1,span)));
+  showTool(Math.floor(p*T.length));
+}
+function goTool(i){
+  i=Math.max(0,Math.min(T.length-1,i));
+  const span=track.offsetHeight-innerHeight,top=track.getBoundingClientRect().top+scrollY;
+  scrollTo({top:top+span*(i+.5)/T.length,behavior:reduce?'auto':'smooth'});
+}
+addEventListener('scroll',fromScroll,{passive:true});
+addEventListener('resize',()=>{const k=ti;ti=-1;showTool(k<0?0:k)});
+rail.addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)goTool(+b.dataset.i)});
+document.getElementById('prev3').addEventListener('click',()=>goTool(ti-1));
+document.getElementById('next3').addEventListener('click',()=>goTool(ti+1));
+addEventListener('keydown',e=>{const r=track.getBoundingClientRect();if(r.top>innerHeight*.5||r.bottom<innerHeight*.5)return;if(e.key==='ArrowRight'){e.preventDefault();goTool(ti+1)}if(e.key==='ArrowLeft'){e.preventDefault();goTool(ti-1)}});
+showTool(0);
+rail.querySelectorAll('img').forEach(im=>im.addEventListener('load',()=>{const k=ti;ti=-1;showTool(k<0?0:k)}));
+
+/* probable */
+document.querySelectorAll('.busbox').forEach(box=>{
+  const bus=box.querySelector('.bus');if(!bus||!bus.dataset.m)return;const ms=bus.dataset.m.split(' '),bs=box.querySelectorAll('.tog button');
+  const set=v=>{ms.forEach(m=>bus.classList.toggle(m,v));box.classList.toggle('v',v);bs.forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===v))};
+  bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.v==='1')));
+  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>set(true),700);o.disconnect()}})},{threshold:.7}).observe(bus);
+});
+const duo=document.getElementById('duo'),figs=duo.querySelectorAll('figure');
+function par(){if(reduce||innerWidth<900){figs.forEach(f=>f.style.transform="");return}const r=duo.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;figs[0].style.transform=`translateY(${-c*50}px)`;figs[1].style.transform=`translateY(${c*50}px)`}
+addEventListener('scroll',par,{passive:true});par();
+/* preferable */
+const barb=document.getElementById('barb'),wtxt=document.getElementById('wtxt');
+const WHO={b:['Barbieland','Every day is the best day ever.','Barbieland: pink, sunny, every day the best day. For the Barbies.'],k:['Kendom','Same houses. Same beach. More horses.','Kendom: same houses, same beach. Now it’s perfect for the Kens.']};
+barb.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{const w=b.dataset.w;barb.classList.toggle('ken',w==='k');barb.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));wtxt.textContent=WHO[w][2];const t=document.getElementById('pkTitle'),s=document.getElementById('pkSub');if(t){t.textContent=WHO[w][0];s.textContent=WHO[w][1]}}));
+const V={q:0,k:0},vq=document.getElementById('vq'),vk=document.getElementById('vk');
+function showV(){vq.textContent=V.q;vk.textContent=V.k;document.querySelector('.votes [data-k="q"]').classList.toggle('lead',V.q>V.k);document.querySelector('.votes [data-k="k"]').classList.toggle('lead',V.k>V.q)}
+document.querySelectorAll('.votes [data-k]').forEach(b=>b.addEventListener('click',()=>{V[b.dataset.k]++;showV()}));
+document.getElementById('vr').addEventListener('click',()=>{V.q=0;V.k=0;showV()});
+/* fantasy sky */
+(()=>{const s=document.getElementById('sky');if(!s)return;let o='';for(let i=0;i<90;i++){const z=Math.random()<.15?3:2;o+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*75).toFixed(1)}%;width:${z}px;height:${z}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s"></i>`}s.innerHTML=o})();
+/* bus cone */
+(()=>{const b=document.getElementById('busCone');if(!b)return;new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){b.classList.add('in');o.disconnect()}})},{threshold:.35}).observe(b)})();
+/* bus cone highlight */
+(()=>{const bc=document.getElementById('busCone');if(!bc)return;const txt=document.getElementById('bcTxt');
+const M={
+probable:['Narrower seats sit in the smallest cone.','Probable sits inside Plausible and Possible: anything likely could happen and might happen too. Preferable cuts across part of it.',['Plausible','Possible','Preferable']],
+plausible:['The fridge bus is plausible.','Plausible wraps around Probable and sits inside Possible. It isn’t likely yet, but it could happen, so it’s also possible. Preferable overlaps part of it.',['Probable','Possible','Preferable']],
+possible:['The pods are possible.','Possible is the widest cone: it holds Plausible and Probable inside it. The pods are possible, but not yet plausible, because nobody is planning them.',['Plausible','Probable']],
+preferable:['Quiet or karaoke is preferable, for someone.','Preferable cuts across Probable and Plausible. Some of what we want is likely, some could be. This bus could be built tomorrow; the question is who wants it.',['Probable','Plausible']],
+fantasy:['The winged bus is fantasy.','Outside every cone. It overlaps none of them: there is no path from today.',[]]};
+const KM={Probable:'probable',Plausible:'plausible',Possible:'possible',Preferable:'preferable'};
+function sel(k){
+  bc.classList.add('has');
+  bc.querySelectorAll('g.b').forEach(g=>g.classList.toggle('on',g.dataset.k===k));
+  bc.querySelectorAll('.ck,.key').forEach(t=>t.classList.toggle('on',t.dataset.k===k));
+  const mg=M[k][2].map(n=>KM[n]);
+  bc.querySelectorAll('.cp').forEach(c=>{c.classList.toggle('on',c.dataset.k===k);c.classList.toggle('mg',mg.includes(c.dataset.k))});
+  txt.innerHTML='<p class="bt"></p><p class="bx"></p><p class="mw"></p>';
+  txt.querySelector('.bt').textContent=M[k][0];txt.querySelector('.bx').textContent=M[k][1];
+  const mw=txt.querySelector('.mw');
+  if(M[k][2].length){mw.append('Overlaps with:');M[k][2].forEach(n=>{const s=document.createElement('span');s.textContent=n;mw.append(s)})}else{mw.textContent='Overlaps with: nothing'}
+}
+bc.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t&&(t.classList.contains('ck')||t.classList.contains('key')||t.closest('g.b')))sel(t.closest('g.b')?t.closest('g.b').dataset.k:t.dataset.k)});
+})();
+/* why speculate */
+(()=>{const t=document.getElementById('tilt');if(!t)return;const bs=t.querySelectorAll('.tog button');
+const set=v=>{t.classList.toggle('up',v);bs.forEach(b=>b.classList.toggle('on',(b.dataset.t==='1')===v))};
+bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.t==='1')));
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>set(true),900);o.disconnect()}})},{threshold:.5}).observe(t);
+const w=document.getElementById('why');const cp=()=>{const q=document.getElementById('vq'),k=document.getElementById('vk');if(q&&k){document.getElementById('wq').textContent=q.textContent;document.getElementById('wk').textContent=k.textContent}};
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))cp()},{threshold:.1}).observe(w);
+})();
+/* cone */
+const C={
+present:{w:'Now',p:'The present',t:'Every cone starts here. The futures we imagine are really about this point.'},
+probable:{w:'Likely',p:'Probable',t:'What will happen unless something extreme, like a crash, an eco-disaster or a war, gets in the way. Most design, its methods and its schools live here.'},
+plausible:{w:'Could',p:'Plausible',t:'The space of scenario planning and foresight. In the 1970s Shell modelled several futures, not to predict one but to be ready for any of them.'},
+possible:{w:'Might',p:'Possible',t:'Anything science doesn’t rule out, as long as there is a believable road from here. Home of science fiction, and of Dunne and Raby’s own work.'},
+preferable:{w:'Want',p:'Preferable',t:'It overlaps the probable and the plausible. Today it is mostly decided by government and industry. Who should decide?'},
+fantasy:{w:'Make-believe',p:'Outside every cone',t:'Fairy tales, goblins, superheroes and space opera. Valuable, but with no road back to our world.'}
+};
+const coneBox=document.getElementById('coneBox'),keys=document.getElementById('keys'),panel=document.getElementById('panel');
+const order=['probable','plausible','possible','preferable','fantasy'];
+keys.innerHTML=order.map(k=>`<button class="key" data-k="${k}">${C[k].w}</button>`).join('');
+function pick(k){
+  coneBox.classList.add('has');
+  coneBox.querySelectorAll('.rg').forEach(r=>r.classList.toggle('on',r.dataset.k===k));
+  keys.querySelectorAll('.key').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const c=C[k];
+  panel.innerHTML='<h3></h3><p class="pp"></p><p class="tx"></p>';
+  panel.querySelector('h3').textContent=c.w;panel.querySelector('.pp').textContent=c.p;panel.querySelector('.tx').textContent=c.t;
+  if(k!=='present'){const a=document.createElement('a');a.className='go';a.href='#'+k;a.textContent='See the '+(k==='fantasy'?'Fantasy':c.p)+' slides ↓';panel.append(a)}
+}
+coneBox.querySelector('svg').addEventListener('click',e=>{const r=e.target.closest('.rg');if(r)pick(r.dataset.k)});
+keys.addEventListener('click',e=>{const b=e.target.closest('.key');if(b)pick(b.dataset.k)});
+/* cone fan-out */
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){coneBox.classList.add('drawn');setTimeout(()=>coneBox.classList.add('done'),3000);o.disconnect()}})},{threshold:.35}).observe(coneBox);
+
+document.getElementById('reset').addEventListener('click',()=>{
+  if(sel){cards[sel].classList.remove('sel');sel=null}
+  start();cap.className='cap blank';cap.textContent='Tap any poster to read why it might sit where it does.';
+});
+}
+</script>
+</body>
+</html>
