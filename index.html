@@ -24,8 +24,12 @@ button{font:inherit;cursor:pointer}
 /* top bar */
 .bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--gx);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .bar b{font-weight:600}
-.bar nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:13px}
-.bar>:first-child{white-space:nowrap}
+.bar nav{display:flex;gap:9px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;font-size:12px}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{white-space:nowrap;flex:none}
+.bar nav a:first-child{margin-left:auto}
+@media(max-width:1560px){.bar nav{flex-wrap:wrap;justify-content:flex-end;overflow:visible;row-gap:4px}.bar nav a:first-child{margin-left:0}}
+.bar>:first-child{white-space:nowrap;flex:none}
 .bar nav a{text-decoration:none;color:var(--soft)}
 .bar nav a:hover{color:var(--ink)}
 
@@ -117,6 +121,193 @@ h2{margin:0;font-weight:700;font-size:clamp(23.04px,2.59vw,37.44px);line-height:
 .toc{margin:clamp(12px,3vw,40px) 0 0;font-weight:700;font-size:clamp(17.28px,2.16vw,31.68px);letter-spacing:-.03em;line-height:1.05}
 @media(max-width:900px){.s3 .intro3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rail,.tile{transition:none}.swap{animation:none}}
+
+
+/* intro: chapter 1, from dreams to hopes */
+.i0{padding:var(--gy) var(--gx)}
+.i0 .big{max-width:14ch}
+.i0 .sub{margin:18px 0 0;color:var(--soft);max-width:52ch}
+.i0 .wx div{align-items:flex-start;flex-direction:column;gap:10px}
+.i0 .wx .t{font-size:clamp(20px,2vw,30px)}
+.i0 .wx .s{margin:0;color:var(--soft);max-width:40ch}
+.i0 .dk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);width:100%;max-width:44ch}
+.i0 .dk li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.i0 .dk b{font-weight:600;color:var(--ink)}
+.i0 .wx q{display:block;margin:0;font-weight:600;color:var(--ink);max-width:34ch;quotes:"“" "”"}
+.i0 .wx cite{font-style:normal;font-size:13px;font-weight:600;color:var(--soft)}
+.i0 .wx div:last-child .t span{color:var(--blue)}
+.dh{margin:clamp(56px,8vw,120px) auto 0;text-align:center}
+.dh .stmt{margin:0 auto;max-width:none}
+.dh .w{display:inline-block;min-width:4.2ch;text-align:left;color:var(--blue)}
+.dh .w.flick{animation:flick .5s steps(5) both}
+@keyframes flick{0%,40%,80%{opacity:0}20%,60%,100%{opacity:1}}
+.dh .tog{margin-top:22px}
+.dh .tcap{margin:14px auto 0;color:var(--soft);max-width:48ch;min-height:3.2em}
+
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.fit figure{margin:0}
+.fit svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+.fit text{font-family:'Poppins',Arial,sans-serif;font-size:20px;font-weight:600;fill:#111}
+.fit text.w{fill:#fff}
+.fit text{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.fit text.w{stroke:none}
+.fit text.sm{font-size:16px;font-weight:400;fill:#6b6b6b}
+.fit figcaption{margin:14px auto 0;max-width:44ch;color:var(--soft)}
+.fit figcaption b{display:block;color:var(--ink);font-weight:700;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.01em}
+.fit .grow{transform-box:view-box;transform-origin:280px 220px;transform:scale(.42);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.fit .tags{opacity:0;transition:opacity .8s 1.4s}
+.fit .ok{opacity:0;transition:opacity .6s .3s}
+.fit.in .grow{transform:none}.fit.in .tags,.fit.in .ok{opacity:1}
+@media(max-width:700px){.fit{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fit .grow{transform:none;transition:none}.fit .tags,.fit .ok{opacity:1;transition:none}}
+
+/* intro: pin the future down vs open it up */
+.pin{margin-top:clamp(64px,9vw,140px)}
+.pin .but{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
+.pin h3{margin:6px 0 0;font-weight:700;font-size:clamp(20.16px,2.45vw,38.88px);line-height:1.02;letter-spacing:-.035em;max-width:22ch}
+.pin .sub{margin:14px 0 0;color:var(--soft);max-width:56ch}
+.meth{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.meth li{border:1.5px solid var(--ink);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:6px}
+.meth .n{font-size:14px;font-weight:600;color:var(--blue)}
+.meth .h{font-weight:700;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;line-height:1.1}
+.meth .s{color:var(--soft);font-size:15px}
+.meth+.same{margin:14px 0 0;font-weight:600}
+.fan{margin-top:clamp(40px,6vw,80px)}
+.fan svg{width:100%;height:auto;display:block;overflow:visible}
+.fan text{font-family:'Poppins',Arial,sans-serif;font-size:24px;font-weight:600;fill:#111}
+.fan .tech .ic{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box}
+.fan .tech>g:nth-child(3) .ic{animation-delay:.8s}.fan .tech>g:nth-child(4) .ic{animation-delay:1.6s}.fan .tech>g:nth-child(5) .ic{animation-delay:2.4s}
+.fan .va,.fan .vb{transform-box:fill-box;transform-origin:center;transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.fan .vb{opacity:0;transform:scale(.2) rotate(-40deg)}
+.fan.open .va{opacity:0;transform:scale(.2) rotate(40deg)}
+.fan.open .vb{opacity:1;transform:none}
+.fan.open .tech>g:nth-child(3) .vb,.fan.open .tech>g:nth-child(3) .va{transition-delay:.12s}.fan.open .tech>g:nth-child(4) .vb,.fan.open .tech>g:nth-child(4) .va{transition-delay:.24s}.fan.open .tech>g:nth-child(5) .vb,.fan.open .tech>g:nth-child(5) .va{transition-delay:.36s}
+.fan .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.4);opacity:.5}}
+.fan .fl{transform-box:fill-box;transform-origin:top;animation:fl .35s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleY(.7)}}
+.fan .la,.fan .lb2{transition:opacity .5s}.fan .lb2{opacity:0}.fan.open .la{opacity:0}.fan.open .lb2{opacity:1;fill:#1d3cff}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.fan text.sm{font-size:19px;font-weight:400;fill:#6b6b6b}
+.fan .one{transition:opacity .6s}
+.fan .many path{fill:none;stroke-width:3;stroke-dasharray:1100;stroke-dashoffset:1100;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.fan .many .lab{opacity:0;transition:opacity .6s 1s}
+.fan.open .one{opacity:.18}
+.fan.open .many path{stroke-dashoffset:0}
+.fan.open .many .lab{opacity:1}
+.fan .many path:nth-child(2){transition-delay:.08s}.fan .many path:nth-child(3){transition-delay:.16s}.fan .many path:nth-child(4){transition-delay:.24s}.fan .many path:nth-child(5){transition-delay:.32s}.fan .many path:nth-child(6){transition-delay:.4s}.fan .many path:nth-child(7){transition-delay:.48s}.fan .many path:nth-child(8){transition-delay:.56s}.fan .many path:nth-child(9){transition-delay:.64s}
+.fan .tog{display:flex;width:max-content;margin:22px auto 0}
+.fan .tcap{margin:18px auto 0;text-align:center;color:var(--soft);min-height:3.4em}
+.fan .tcap b{display:block;font-weight:700;color:var(--ink);font-size:clamp(22px,2.4vw,36px);letter-spacing:-.03em;line-height:1.1}
+.fan .tcap span{display:block;margin-top:4px}
+.wrong{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 26px;margin:clamp(36px,5vw,64px) 0 0;padding:clamp(18px,2.4vw,28px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrong .l{flex-basis:100%;text-align:center;font-size:13px;font-weight:600;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.wrong s{font-weight:700;font-size:clamp(18px,2vw,28px);letter-spacing:-.02em;text-decoration-color:#c4705b;text-decoration-thickness:3px}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.uses div{padding:clamp(18px,2.4vw,32px);background:var(--ink);color:#fff}
+.uses .n{font-size:14px;font-weight:600;color:#8fa2ff}
+.uses .h{display:block;margin-top:6px;font-weight:700;font-size:clamp(19px,1.9vw,28px);line-height:1.12;letter-spacing:-.02em}
+.uses .s{display:block;margin-top:8px;color:#cfcfcf;font-size:15px}
+.pin .stmt{margin-top:clamp(48px,7vw,104px)}
+@media(max-width:800px){.meth,.uses{grid-template-columns:1fr}.fan text{font-size:34px}.fan .lab{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.fan .tech .ic,.fan .tw,.fan .fl{animation:none}.fan .va,.fan .vb{transition:none}.fan .many path,.fan .many .lab,.fan .one{transition:none}}
+.i0 .bridge{padding:clamp(48px,7vw,104px) 0 0}
+.i0 .also{max-width:52ch}
+@media(prefers-reduced-motion:reduce){.dh .w.flick{animation:none}}
+
+
+/* what if: capsules */
+.cap4 .lede4{margin:18px 0 0;color:var(--soft);max-width:58ch}
+.cap4 .seed{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:clamp(24px,3vw,36px);font-weight:600}
+.cap4 .seed span{padding:6px 12px;border:1.5px solid var(--ink)}
+.cap4 .seed i{font-style:normal;color:var(--soft)}
+.sc4{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.sc4 li{border-bottom:1.5px solid var(--ink)}
+.sc4 .row{width:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(16px,3vw,48px);align-items:center;text-align:left;padding:clamp(18px,2.4vw,30px) 0;background:none;border:0;color:var(--ink)}
+.sc4 .tx2{display:flex;align-items:center;gap:clamp(16px,3vw,48px)}.sc4 .tx2 .t{flex:1}.sc4 .tx2 .im{flex:0 0 clamp(120px,14vw,200px)}
+.sc4 .hd{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}
+.sc4 .n{grid-row:span 2;min-width:1.6em;font-weight:700;font-size:clamp(18px,1.8vw,26px);color:var(--blue)}
+.sc4 .w{font-size:13px;font-weight:600;color:var(--soft)}
+.sc4 .p{font-weight:700;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.03em;line-height:1;transition:color .2s}
+.sc4 .sbar{grid-column:2;margin-top:12px;height:8px;background:#f1f1f1}
+.sc4 .sbar i{display:block;height:100%;width:var(--wd);background:var(--c)}
+.sc4 .t{color:var(--soft);font-size:clamp(15px,1.2vw,18px);line-height:1.5}
+.sc4 .im svg{width:100%;max-width:220px;height:auto;display:block;margin-left:auto}
+@media(max-width:800px){.sc4 .row{grid-template-columns:1fr;gap:12px}.sc4 .tx2{flex-direction:column;align-items:flex-start}.sc4 .tx2 .im{flex:none;width:200px}.sc4 .im svg{margin:0;max-width:200px}}
+.cap4 .tools{margin-top:18px}
+.sc4 .pimg{padding:0 0 clamp(20px,2.6vw,32px)}
+.sc4 .pimg svg{width:100%;height:auto;display:block;overflow:visible}
+.sc4 .pimg text{font-family:'Poppins',Arial,sans-serif;font-size:18px;font-weight:600;fill:#111}
+.sc4 .pimg text.tg{font-size:15px;font-weight:400;fill:#6b6b6b}
+.sc4 .prop{transform-box:fill-box;transform-origin:center;animation:prop .18s linear infinite alternate}
+@keyframes prop{to{transform:scaleX(.3)}}
+@media(prefers-reduced-motion:reduce){.sc4 .prop{animation:none}}
+.tooth{margin-top:clamp(72px,10vw,150px);padding-top:clamp(40px,6vw,80px);border-top:1.5px solid var(--ink)}
+.tooth .but{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
+.tooth h3{margin:6px 0 0;font-weight:700;font-size:clamp(26px,3.4vw,54px);line-height:1;letter-spacing:-.04em;max-width:18ch}
+.tooth h3 em{font-style:normal;color:var(--blue)}
+.tooth .cr{margin:14px 0 0;font-size:14px;font-weight:600;color:var(--soft)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;margin-top:clamp(28px,4vw,56px)}
+.tgrid figure{margin:0}
+.tgrid svg{width:100%;height:auto;display:block}
+.tgrid text{font-family:'Poppins',Arial,sans-serif;font-size:17px;font-weight:600;fill:#111}
+.tgrid .fc{margin-top:8px;font-size:12px;color:var(--soft);text-align:center}
+.tgrid .belt{animation:belt 1s linear infinite}.tgrid .belt2{animation:belt 1s linear infinite reverse}
+@keyframes belt{to{stroke-dashoffset:-18}}
+.tgrid .wg{transform-box:fill-box;transform-origin:bottom center;animation:wg .08s linear infinite alternate}
+@keyframes wg{to{transform:scaleY(.3)}}
+.tgrid .bb{transform-box:fill-box;animation:bb 2.1s ease-in infinite}
+@keyframes bb{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.tgrid .zap{animation:zap 1.2s steps(2) infinite}
+@keyframes zap{50%{opacity:.15}}
+.tgrid text.lcd{font-family:'Courier New',monospace;font-size:34px;font-weight:700;fill:#8fa2ff;letter-spacing:.06em}
+.tgrid text.st{font-size:15px;font-weight:400;fill:#6b6b6b}
+.tgrid text.st .n{font-weight:700;fill:#1d3cff}
+@media(prefers-reduced-motion:reduce){.tgrid .belt,.tgrid .belt2,.tgrid .wg,.tgrid .bb,.tgrid .zap{animation:none}}
+.tl4{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink)}
+.tl4 li{position:relative;padding:0 0 clamp(18px,2.4vw,28px) 24px}
+.tl4 li:last-child{padding-bottom:0}
+.tl4 li::before{content:"";position:absolute;left:-10px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.tl4 li:last-child::before{background:var(--blue)}
+.tl4 b{display:block;font-size:14px;font-weight:600;color:var(--blue)}
+.tl4 .h{display:block;margin-top:2px;font-weight:700;font-size:clamp(19px,1.8vw,26px);letter-spacing:-.02em;line-height:1.1}
+.tl4 .s{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+.tooth .tq{margin:clamp(36px,5vw,64px) 0 0;text-align:center;font-weight:700;font-size:clamp(20px,2.4vw,36px);letter-spacing:-.03em}
+.tooth .tq em{font-style:normal;color:var(--blue)}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+.cap4 .stmt{margin-top:clamp(48px,7vw,96px);max-width:32ch;line-height:1.08}
+@media(max-width:1000px){.sc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sc4{grid-template-columns:1fr}}
+
+
+/* A/B */
+.ab .lede4{margin:18px 0 0;color:var(--soft);max-width:58ch}
+.abh,.abl li{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:baseline}
+.abh{margin-top:clamp(32px,5vw,56px);padding-bottom:12px;border-bottom:3px solid var(--ink);font-weight:700;font-size:clamp(22px,2.4vw,36px);letter-spacing:-.03em}
+.abh span:last-child{color:var(--blue)}
+.abh i{font-style:normal;font-weight:400;font-size:14px;letter-spacing:0;color:var(--soft);margin-left:8px}
+.abl{list-style:none;margin:0;padding:0}
+.abl li{padding:clamp(10px,1.3vw,16px) 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .5s calc(var(--i)*.07s),transform .5s calc(var(--i)*.07s)}
+.abl.in li{opacity:1;transform:none}
+.abl .a{color:var(--soft);font-size:clamp(16px,1.5vw,22px)}
+.abl .ar{text-align:center;color:var(--soft)}
+.abl .b{font-weight:700;font-size:clamp(17px,1.7vw,26px);letter-spacing:-.02em}
+.abl li:hover .b{color:var(--blue)}
+.abn{margin:18px 0 0;font-size:14px;color:var(--soft);max-width:70ch}
+.ab .bridge{padding:clamp(48px,7vw,96px) 0 0}
+@media(max-width:600px){.abh,.abl li{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.abl li{opacity:1;transform:none;transition:none}}
+.why0{margin:clamp(24px,3vw,36px) auto 0;max-width:56ch;padding:16px 20px;border-left:4px solid var(--blue);background:#f6f6f6;text-align:left;color:var(--soft)}
+.why0 b{color:var(--ink);font-weight:600}
+/* references */
+.refs{padding:var(--gy) var(--gx);border-top:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(28px,4vw,48px)}
+.rg h3{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--blue)}
+.rg ul{list-style:none;margin:0;padding:0}
+.rg li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.rg p{margin:0;padding-top:8px;border-top:1px solid var(--line);font-size:15px;line-height:1.7}
+.rg .wide2{grid-column:1/-1}
+@media(max-width:800px){.rg{grid-template-columns:1fr}}
 
 /* cone */
 .s4{padding:var(--gy) var(--gx);border-top:1px solid var(--line)}
@@ -494,10 +685,128 @@ h2{margin:0;font-weight:700;font-size:clamp(23.04px,2.59vw,37.44px);line-height:
 
 <header class="bar">
 <span><b>Speculative Everything</b> · Session 4</span>
-<nav><a href="#tools">Tools</a><a href="#imagine">Cinema</a><a href="#sort">Sort</a><a href="#cone">Cone</a><a href="#probable">Probable</a><a href="#plausible">Plausible</a><a href="#possible">Possible</a><a href="#preferable">Preferable</a><a href="#fantasy">Fantasy</a><a href="#buses">Recap</a><a href="#why">Why</a><a href="#conclusion">Conclusion</a><a href="#ask">Ask</a><a href="#whatif">What if?</a></nav>
+<nav><a href="#intro">Intro</a><a href="#ab">A/B</a><a href="#tools">Tools</a><a href="#imagine">Cinema</a><a href="#sort">Sort</a><a href="#cone">Cone</a><a href="#probable">Probable</a><a href="#plausible">Plausible</a><a href="#possible">Possible</a><a href="#preferable">Preferable</a><a href="#fantasy">Fantasy</a><a href="#buses">Recap</a><a href="#capsules">What if questions?</a><a href="#why">Why</a><a href="#conclusion">Conclusion</a><a href="#ask">Ask</a><a href="#whatif">What if?</a><a href="#refs">Sources</a></nav>
 </header>
 
 <main>
+<section class="i0" id="intro" aria-label="Introduction: Speculative Everything, chapter 1">
+<p class="kick title-in">Introduction · Speculative Everything, chapter 1</p>
+<h2 class="big title-in d2">It starts with <em>dreams.</em></h2>
+<p class="sub title-in d3">Chapter 1 opens with dreams, and reading it, you notice Dunne and Raby don’t simply celebrate them. Dreams shape what we think is possible, and that power cuts both ways.</p>
+
+<div class="wx">
+<div><p class="t"><span>One way</span>They can work against us.</p><ul class="dk"><li><b>Blind us.</b> A pleasant dream makes it easy not to look at what is going on.</li><li><b>Keep us consuming.</b> Much of the dream-making we meet every day is there to sell us something.</li><li><b>Cover for political horror.</b> History shows how a shiny vision of the future can hide terrible acts.</li></ul></div>
+<div><p class="t"><span>The other way</span>They can move us.</p><p class="s">Before anything changes, someone has to picture it differently. A dream gives us that picture of a very different world, and the confidence that we could actually get there.</p></div>
+</div>
+
+<div class="story">
+<p class="but">But today</p>
+<h3>Design is busy solving problems.</h3>
+<ol class="tl3">
+<li><b>We fix things.</b><span>Design has become very good at solving problems, one brief at a time.</span></li>
+<li><b>The big ones don’t fit.</b><span>Climate, water, population. These aren’t briefs: no single product or service can fix them.</span></li>
+<li><b>So we hope.</b><span>With no clear way out, we wait and hope it works out. For Dunne and Raby, that is a step down from dreaming.</span></li>
+</ol>
+
+<div class="fit" id="fit">
+<figure>
+<svg viewBox="0 0 560 470" role="img" aria-label="A small problem sits neatly inside the square of a design brief.">
+<circle cx="280" cy="220" r="66" fill="#1d3cff"/>
+<text class="w" x="280" y="214" text-anchor="middle">a chair</text><text class="w" x="280" y="238" text-anchor="middle">that hurts</text>
+<rect x="150" y="90" width="260" height="260" fill="none" stroke="#111" stroke-width="3"/><text x="150" y="76" class="sm">the brief</text>
+<text class="ok" x="280" y="410" text-anchor="middle" fill="#1d3cff" style="fill:#1d3cff">✓ fits, so it gets solved</text>
+</svg>
+<figcaption><b>A problem that fits.</b>It has clear edges, so it fits inside a brief. Design knows what to do with it.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 560 470" role="img" aria-label="Climate, water and population start small, then grow far beyond the brief and overlap each other, tied to energy, food, politics and economy.">
+<g class="tags" stroke="#111" stroke-width="1.5" stroke-dasharray="5 6">
+<line x1="60" y1="40" x2="170" y2="120"/><line x1="500" y1="40" x2="400" y2="130"/><line x1="40" y1="440" x2="200" y2="350"/><line x1="520" y1="440" x2="380" y2="340"/>
+</g>
+<g class="grow">
+<circle cx="225" cy="185" r="120" fill="#c4705b" fill-opacity=".35" stroke="#c4705b" stroke-width="2.5"/>
+<circle cx="345" cy="200" r="108" fill="#c4705b" fill-opacity=".35" stroke="#c4705b" stroke-width="2.5"/>
+<circle cx="280" cy="300" r="115" fill="#c4705b" fill-opacity=".35" stroke="#c4705b" stroke-width="2.5"/>
+<text x="225" y="165" text-anchor="middle">Climate</text><text x="365" y="165" text-anchor="middle">Water</text><text x="280" y="392" text-anchor="middle">Population</text>
+</g>
+<rect x="150" y="90" width="260" height="260" fill="none" stroke="#111" stroke-width="3"/><text x="150" y="76" class="sm">the brief</text>
+<g class="tags"><text class="sm" x="60" y="30" text-anchor="middle">energy</text><text class="sm" x="500" y="30" text-anchor="middle">food</text><text class="sm" x="40" y="462" text-anchor="middle">politics</text><text class="sm" x="520" y="462" text-anchor="middle">economy</text></g>
+</svg>
+<figcaption><b>A problem that doesn’t.</b>It looks like it fits, until it grows. Climate, water and population spill over every edge and pull each other, and much more, along. There is no single brief to write.</figcaption>
+</figure>
+</div>
+</div>
+
+<div class="dh" id="dh">
+<p class="stmt">We used to <span class="w" id="dhW">dream.</span></p>
+<div class="tog" role="group" aria-label="Then or now"><button data-d="0" class="on">Then</button><button data-d="1">Now</button></div>
+<p class="tcap" id="dhC" aria-live="polite">A dream gives us somewhere else to go, and a reason to start moving.</p>
+<p class="why0"><b>Why the change?</b> Dunne and Raby trace it back to 1989. When the Berlin Wall fell, the big social dreams of the 20th century lost their pull, and the market started to look like the only option left. Big dreams shrank into small hopes.</p>
+</div>
+
+<div class="pin" id="pin">
+<p class="but">Meanwhile, in tech</p>
+<h3>Everyone wants to pin the future down.</h3>
+<p class="sub">Dunne and Raby work a lot with science and with technology companies, and there they keep meeting the same habit: treating the future as one thing you can guess right if you are clever enough.</p>
+<ol class="meth">
+<li><span class="n">01</span><span class="h">Predict it.</span><span class="s">Say what will happen.</span></li>
+<li><span class="n">02</span><span class="h">Forecast it.</span><span class="s">Put numbers and dates on it.</span></li>
+<li><span class="n">03</span><span class="h">Spot the trend.</span><span class="s">Catch a weak signal today and stretch it into tomorrow.</span></li>
+</ol>
+<p class="same">Three methods, one goal: The Future, with a capital F, pinned in place.</p>
+
+<div class="fan" id="fan">
+<svg viewBox="0 0 1140 420" role="img" aria-label="Now, surrounded by science and technology: an atom, a chip, a phone, a robot. Opened up, they turn into creatures: a dragon, an alien, a kraken and a cyborg. From now, one straight line pinned to The Future. Opened up, it becomes a fan of many possible futures, some wanted, some not.">
+<g class="one">
+<line x1="90" y1="200" x2="900" y2="200" stroke="#111" stroke-width="4"/>
+<circle cx="912" cy="200" r="14" fill="#c4705b"/><line x1="912" y1="200" x2="912" y2="250" stroke="#111" stroke-width="3"/>
+<text x="940" y="208">The Future</text>
+</g>
+<g class="many"><path d="M90,200 C400,200 600,30 960,30" stroke="#1d3cff"/><path d="M90,200 C400,200 600,75 960,75" stroke="#1d3cff"/><path d="M90,200 C400,200 600,120 960,120" stroke="#cfcfcf"/><path d="M90,200 C400,200 600,165 960,165" stroke="#1d3cff"/><path d="M90,200 C400,200 600,235 960,235" stroke="#cfcfcf"/><path d="M90,200 C400,200 600,280 960,280" stroke="#c4705b"/><path d="M90,200 C400,200 600,325 960,325" stroke="#c4705b"/><path d="M90,200 C400,200 600,370 960,370" stroke="#c4705b"/>
+<text class="lab" x="1140" y="62" text-anchor="end" style="fill:#1d3cff">wanted</text>
+<text class="lab" x="1140" y="362" text-anchor="end" style="fill:#c4705b">not wanted</text>
+</g>
+<g class="tech" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g class="cn" stroke-width="1.5" stroke-dasharray="4 6"><line x1="45" y1="78" x2="90" y2="200"/><line x1="150" y1="72" x2="90" y2="200"/><line x1="38" y1="330" x2="90" y2="200"/><line x1="143" y1="330" x2="90" y2="200"/></g>
+<g transform="translate(10,42)"><g class="ic"><g class="va"><ellipse cx="35" cy="36" rx="34" ry="12"/><ellipse cx="35" cy="36" rx="34" ry="12" transform="rotate(60 35 36)"/><ellipse cx="35" cy="36" rx="34" ry="12" transform="rotate(-60 35 36)"/><circle cx="35" cy="36" r="5" fill="#1d3cff" stroke="none"/></g><g class="vb"><path d="M12 46Q0 50 4 60Q8 66 15 61"/><path d="M13 58l6-1-2 6z" fill="#111"/><path d="M28 38L20 4Q26 12 31 10Q34 17 39 14Q41 22 47 21L41 38Z" fill="#fff"/><path d="M20 4L32 36M31 10L36 36M39 14L39 36" stroke-width="1.5"/><ellipse cx="30" cy="46" rx="18" ry="11" fill="#1d3cff"/><path d="M15 39l3-6 3 5M22 36l3-6 3 5" fill="#1d3cff"/><path d="M42 40Q52 31 53 20" stroke-width="7"/><path d="M42 40Q52 31 53 20" stroke-width="2.5" stroke="#1d3cff"/><path d="M47 13L69 17L67 21L53 26Z" fill="#1d3cff"/><path d="M51 13L47 4M55 13L54 5"/><circle cx="57" cy="17" r="2" fill="#fff" stroke="none"/><path d="M22 56v8M36 56v8"/><path class="fl" d="M68 19q7-6 13-3q-4 2 0 5q-6 3-13-2Z" fill="#c4705b" stroke="#c4705b" stroke-width="1.5"/></g></g></g>
+<g transform="translate(122,46)"><g class="ic"><g class="va"><rect x="8" y="8" width="40" height="40" rx="4" fill="#fff"/><rect x="18" y="18" width="20" height="20" fill="#1d3cff" stroke="none"/><path d="M18 0v8M28 0v8M38 0v8M18 48v8M28 48v8M38 48v8M0 18h8M0 28h8M0 38h8M48 18h8M48 28h8M48 38h8"/></g><g class="vb"><path d="M20 9L15 0M36 9L41 0"/><circle cx="15" cy="0" r="3" fill="#c4705b" stroke="none"/><circle cx="41" cy="0" r="3" fill="#c4705b" stroke="none"/><path d="M18 37Q28 58 38 37" fill="#c8efc2"/><ellipse cx="28" cy="22" rx="18" ry="16" fill="#c8efc2"/><ellipse cx="21" cy="23" rx="4.5" ry="7.5" transform="rotate(-25 21 23)" fill="#111" stroke="none"/><ellipse cx="35" cy="23" rx="4.5" ry="7.5" transform="rotate(25 35 23)" fill="#111" stroke="none"/><circle class="tw" cx="22" cy="20" r="1.4" fill="#fff" stroke="none"/><path d="M25 32q3 2 6 0" stroke-width="2"/></g></g></g>
+<g transform="translate(20,298)"><g class="ic"><g class="va"><rect x="0" y="0" width="38" height="64" rx="7" fill="#fff"/><path d="M6 10h26v38H6z" stroke-width="2"/><circle cx="19" cy="55" r="3" fill="#111" stroke="none"/><path d="M12 22h14M12 30h10" stroke="#1d3cff" stroke-width="2.5"/></g><g class="vb"><g stroke="#1d3cff" stroke-width="4"><path d="M6 28Q0 38 2 48Q3 56-3 62"/><path d="M14 29Q11 40 14 49Q16 56 12 63"/><path d="M24 29Q27 40 24 49Q22 56 26 63"/><path d="M32 28Q38 38 36 48Q35 56 41 62"/></g><path d="M1 30A18 21 0 0 1 37 30Z" fill="#1d3cff"/><circle cx="12" cy="20" r="4.5" fill="#fff" stroke="none"/><circle cx="26" cy="20" r="4.5" fill="#fff" stroke="none"/><circle cx="13" cy="21" r="2" fill="#111" stroke="none"/><circle cx="27" cy="21" r="2" fill="#111" stroke="none"/></g></g></g>
+<g transform="translate(114,296)"><g class="ic"><g class="va"><line x1="29" y1="0" x2="29" y2="12"/><circle cx="29" cy="0" r="4" fill="#1d3cff" stroke="none"/><rect x="2" y="12" width="54" height="40" rx="9" fill="#fff"/><circle cx="18" cy="30" r="5"/><circle cx="40" cy="30" r="5"/><path d="M20 43h18"/><path d="M2 26h-6M56 26h6"/></g><g class="vb"><circle cx="29" cy="26" r="20" fill="#fff"/><path d="M29 6A20 20 0 0 1 29 46Z" fill="#d4d4d4"/><path d="M29 6v40" stroke-width="2"/><path d="M33 14h8M33 38h8" stroke-width="2"/><circle cx="44" cy="26" r="1.8" fill="#111" stroke="none"/><circle cx="21" cy="24" r="2.5" fill="#111" stroke="none"/><circle cx="37" cy="24" r="5" fill="#c4705b" stroke="#111" stroke-width="2"/><circle class="tw" cx="37" cy="24" r="2" fill="#fff" stroke="none"/><path d="M18 35q5 3 10 0" stroke-width="2.5"/><path d="M24 46v9M34 46v9" stroke="#1d3cff" stroke-width="2.5"/><path d="M29 46v9"/></g></g></g>
+</g>
+<text class="sm la" x="0" y="22">science + technology</text><text class="sm lb2" x="0" y="22">imagination + fiction</text>
+<circle cx="90" cy="200" r="11" fill="#111"/><text x="108" y="184">Now</text>
+</svg>
+<div class="tog" role="group" aria-label="Pin the future or open it up"><button data-f="0" class="on">Pin it down</button><button data-f="1">Open it up</button></div>
+<p class="tcap" id="fanC" aria-live="polite"><b>One future.</b></p>
+</div>
+
+<div class="wrong"><span class="l">How the pinning usually goes</span><s>flying cars by 2000</s><s>the paperless office</s><s>a robot butler in every home</s></div>
+<p class="sub">With technology especially, confident predictions keep turning out wrong. So Dunne and Raby step out of the guessing game altogether: for them, trying to get the future right misses the point.</p>
+
+<p class="stmt">Not one future to guess. <em>Many futures to use.</em></p>
+<div class="uses">
+<div><span class="n">Use 01</span><span class="h">A mirror for today.</span><span class="s">A possible future shows us the present from outside, so we can see it more clearly.</span></div>
+<div><span class="n">Use 02</span><span class="h">Something to argue about.</span><span class="s">Which future do people want, and just as important, which one do they not want?</span></div>
+</div>
+</div>
+
+<div class="bridge">
+<p class="toc">So what can design do, when it can’t solve?</p>
+<p class="also">Maybe it can help us dream again: imagine many futures, and argue about which one we want. That is where speculation comes in.</p>
+<a class="cta" href="#ab">Two jobs for design ↓</a>
+</div>
+</section>
+
+<section class="pz ab" id="ab" aria-label="A/B: two jobs for design">
+<p class="kick">A/B · Speculative Everything, chapter 1</p>
+<h2 class="big">Two jobs <em>for design.</em></h2>
+<p class="lede4">In chapter 1, Dunne and Raby set two lists side by side. A is design as we usually know it. B is the kind of design they want to make room for.</p>
+<div class="abh"><span>A <i>design as usual</i></span><span></span><span>B <i>speculative design</i></span></div>
+<ol class="abl" id="abl"><li style="--i:0"><span class="a">Affirmative</span><span class="ar" aria-hidden="true">→</span><span class="b">Critical</span></li><li style="--i:1"><span class="a">Problem solving</span><span class="ar" aria-hidden="true">→</span><span class="b">Problem finding</span></li><li style="--i:2"><span class="a">Provides answers</span><span class="ar" aria-hidden="true">→</span><span class="b">Asks questions</span></li><li style="--i:3"><span class="a">In the service of industry</span><span class="ar" aria-hidden="true">→</span><span class="b">In the service of society</span></li><li style="--i:4"><span class="a">For how the world is</span><span class="ar" aria-hidden="true">→</span><span class="b">For how the world could be</span></li><li style="--i:5"><span class="a">Design for production</span><span class="ar" aria-hidden="true">→</span><span class="b">Design for debate</span></li><li style="--i:6"><span class="a">Science fiction</span><span class="ar" aria-hidden="true">→</span><span class="b">Social fiction</span></li><li style="--i:7"><span class="a">Consumer</span><span class="ar" aria-hidden="true">→</span><span class="b">Citizen</span></li><li style="--i:8"><span class="a">Innovation</span><span class="ar" aria-hidden="true">→</span><span class="b">Provocation</span></li><li style="--i:9"><span class="a">Makes us buy</span><span class="ar" aria-hidden="true">→</span><span class="b">Makes us think</span></li></ol>
+<p class="abn">A selection from their longer list. B isn’t meant to replace A; it’s meant to sit next to it and start a conversation.</p>
+<div class="bridge"><p class="toc">So how do you make B?</p><a class="cta" href="#tools">Into the toolbox ↓</a></div>
+</section>
+
 <section class="s3" id="tools" aria-label="Design borrows its tools">
 <div class="intro3">
 <h2 class="big">Design borrows its <em>tools.</em></h2>
@@ -859,6 +1168,58 @@ h2{margin:0;font-weight:700;font-size:clamp(23.04px,2.59vw,37.44px);line-height:
 </div>
 </section>
 
+<section class="pz cap4" id="capsules" aria-label="What if questions?">
+<p class="kick">What if questions?</p>
+<h2 class="big">What if we lived in <em>capsules,</em> not houses?</h2>
+<p class="lede4">Start from something real and push it through the cones. Same question, four very different answers.</p>
+<div class="seed"><span>The world’s population keeps growing</span><i>→</i><span>Cities fill up</span><i>→</i><span>Housing gets expensive</span><i>→</i><span style="background:var(--ink);color:#fff">So what if…?</span></div>
+<ol class="sc4" id="sc4"><li style="--c:#bdbdbd;--wd:28%" class=""><div class="row"><span class="hd"><span class="n">01</span><span class="w">Likely</span><span class="p">Probable</span><span class="sbar"><i></i></span></span><span class="t">Rents keep rising, so micro-flats and co-living pods quietly become the normal first home for young people in big cities.</span></div></li><li style="--c:#9e9e9e;--wd:52%" class=""><div class="row"><span class="hd"><span class="n">02</span><span class="w">Could</span><span class="p">Plausible</span><span class="sbar"><i></i></span></span><span class="t">To answer a housing crisis, cities approve mass-produced capsule towers, and “capsule” becomes a filter on every rental app.</span></div></li><li style="--c:#c4705b;--wd:40%" class=""><div class="row"><span class="hd"><span class="n">03</span><span class="w">Want</span><span class="p">Preferable</span><span class="sbar"><i></i></span></span><span class="t">Private capsules stay small because everything else is shared: kitchens, gardens and workspaces generous enough that small feels like enough.</span></div></li><li style="--c:#111111;--wd:100%" class=""><div class="row"><span class="hd"><span class="n">04</span><span class="w">Might</span><span class="p">Possible</span><span class="sbar"><i></i></span></span><span class="t">Your home is a capsule that plugs into a frame in any city: moving from Berlin to Tokyo means shipping your room like a suitcase.</span></div><div class="pimg"><svg viewBox="0 -110 1010 400" role="img" aria-label="Berlin and Tokyo, each a frame of plug-in capsule homes. A drone carries one capsule out of its slot in Berlin, across the sky, into an empty slot in Tokyo.">
+<path d="M209 85C330 -70 660 -70 787 127" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="3 8"/>
+<path d="M380 120h70a12 12 0 0 0-10-20a18 18 0 0 0-32-8a14 14 0 0 0-26 14a10 10 0 0 0-2 14z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/><path d="M560 70h56.0a9.600000000000001 9.600000000000001 0 0 0-8.0-16.0a14.4 14.4 0 0 0-25.6-6.4a11.200000000000001 11.200000000000001 0 0 0-20.8 11.200000000000001a8.0 8.0 0 0 0-1.6 11.200000000000001z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/><text x="498" y="200" text-anchor="middle" class="tg">your room, shipped like a suitcase</text><path d="M430 214h136" stroke="#6b6b6b" stroke-width="1.5"/><path d="M558 208l8 6-8 6" fill="none" stroke="#6b6b6b" stroke-width="1.5"/>
+<path d="M30 240V104M30 76V22" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30" cy="90" r="14" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 90h24" stroke="#111" stroke-width="1.5"/><path d="M22 240h16" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="64" y1="64" x2="64" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="122" y1="64" x2="122" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="180" y1="64" x2="180" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="238" y1="64" x2="238" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="296" y1="64" x2="296" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="64" y1="64" x2="296" y2="64" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="64" y1="106" x2="296" y2="106" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="64" y1="148" x2="296" y2="148" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="64" y1="190" x2="296" y2="190" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="64" y1="232" x2="296" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="69" y="69" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82" cy="85" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="127" y="69" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140" cy="85" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="243" y="69" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="256" cy="85" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="69" y="111" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82" cy="127" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="185" y="111" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="198" cy="127" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="243" y="111" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="256" cy="127" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="127" y="153" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140" cy="169" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="185" y="153" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="198" cy="169" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="69" y="195" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="127" y="195" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="140" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="185" y="195" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="198" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="243" y="195" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="256" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="185" y="69" width="48" height="32" rx="12" fill="none" stroke="#1d3cff" stroke-width="2" stroke-dasharray="5 5"/><line x1="700" y1="64" x2="700" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="758" y1="64" x2="758" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="816" y1="64" x2="816" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="874" y1="64" x2="874" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="932" y1="64" x2="932" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="700" y1="64" x2="932" y2="64" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="700" y1="106" x2="932" y2="106" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="700" y1="148" x2="932" y2="148" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="700" y1="190" x2="932" y2="190" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="700" y1="232" x2="932" y2="232" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="705" y="69" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="718" cy="85" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="763" y="69" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="776" cy="85" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="821" y="69" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="834" cy="85" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="879" y="69" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="892" cy="85" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="705" y="111" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="718" cy="127" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="821" y="111" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="834" cy="127" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="879" y="111" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="892" cy="127" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="705" y="153" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="718" cy="169" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="763" y="153" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="776" cy="169" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="879" y="153" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="892" cy="169" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="705" y="195" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="718" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="763" y="195" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="776" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="821" y="195" width="48" height="32" rx="12" fill="#1d3cff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="834" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="879" y="195" width="48" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="892" cy="211" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="763" y="111" width="48" height="32" rx="12" fill="none" stroke="#1d3cff" stroke-width="2" stroke-dasharray="5 5"/><path d="M954 240L975 30L996 240M960 180h30M966 120h18M958 210l34-30M992 210l-34-30M963 150l24-30M987 150l-24-30" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M968 96h14" stroke="#c4705b" stroke-width="5"/><path d="M975 30V14" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 240h1010" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="272" text-anchor="middle">Berlin</text><text x="816" y="272" text-anchor="middle">Tokyo</text>
+<g class="fly"><g><line x1="0" y1="-16" x2="0" y2="-34" stroke="#111" stroke-width="2"/><rect x="-18" y="-42" width="36" height="9" rx="4" fill="#111"/><ellipse class="prop" cx="-22" cy="-46" rx="12" ry="3" fill="#cfcfcf" stroke="#111" stroke-width="1.5"/><ellipse class="prop" cx="22" cy="-46" rx="12" ry="3" fill="#cfcfcf" stroke="#111" stroke-width="1.5"/><rect x="-24" y="-16" width="48" height="32" rx="12" fill="#c4705b" stroke="#111" stroke-width="2.5"/><circle cx="-11" cy="0" r="4" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M6 -4h10M6 4h7" stroke="#fff" stroke-width="2"/><path d="M24 2l10 6v12h-14z" fill="#fff" stroke="#111" stroke-width="1.5"/></g><animateMotion dur="6s" repeatCount="indefinite" path="M209 85C330 -70 660 -70 787 127" keyPoints="0;0;1;1" keyTimes="0;.15;.8;1" calcMode="spline" keySplines="0 0 1 1;.45 0 .55 1;0 0 1 1"/></g>
+</svg></div></li></ol>
+
+<p class="stmt">Which capsule would you move into? <em>Preferable for whom?</em></p>
+<div class="tooth" id="carni">
+<p class="but">A real what if, from the past</p>
+<h3>What if your furniture had to <em>hunt for its own energy?</em></h3>
+<p class="cr">Carnivorous Domestic Entertainment Robots · James Auger, Jimmy Loizeau &amp; Alex Zivanovic · 2008–09</p>
+<div class="tgrid">
+<figure><svg viewBox="110 14 540 320" role="img" aria-label="Our sketch of the flypaper clock: a fly lands on a moving loop of flypaper, is carried to the edge and drops into a tank of bacteria. The bacteria turn it into electricity, which runs a small digital clock.">
+<rect x="120" y="30" width="320" height="290" rx="12" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M170 72H370A18 18 0 0 1 370 108H170A18 18 0 0 1 170 72Z" fill="#f4e29a" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="belt" d="M170 72H370" stroke="#111" stroke-width="2" stroke-dasharray="4 14"/>
+<path class="belt2" d="M370 108H170" stroke="#111" stroke-width="2" stroke-dasharray="4 14"/>
+<circle cx="170" cy="90" r="12" fill="#d4d4d4" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="370" cy="90" r="12" fill="#d4d4d4" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M392 112l14 10-20 2z" fill="#111"/>
+<g transform="translate(250,62) scale(1.8)"><g><ellipse cx="0" cy="0" rx="6" ry="4" fill="#111"/><ellipse class="wg" cx="-2" cy="-5" rx="5" ry="3" fill="#dfe6ff" stroke="#111" stroke-width="1"/><ellipse class="wg" cx="3" cy="-5" rx="5" ry="3" fill="#dfe6ff" stroke="#111" stroke-width="1"/></g></g>
+<rect x="340" y="176" width="88" height="124" rx="10" fill="#dfe6ff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340 206h88" stroke="#111" stroke-width="2" stroke-dasharray="5 5"/>
+<circle class="bb" cx="362" cy="282" r="5" fill="#fff" stroke="#1d3cff" stroke-width="2"/><circle class="bb" style="animation-delay:.7s" cx="390" cy="290" r="4" fill="#fff" stroke="#1d3cff" stroke-width="2"/><circle class="bb" style="animation-delay:1.4s" cx="410" cy="284" r="6" fill="#fff" stroke="#1d3cff" stroke-width="2"/>
+<rect x="150" y="196" width="140" height="70" rx="6" fill="#111"/>
+<text class="lcd" x="220" y="244" text-anchor="middle" id="lcdT">12:09</text>
+<path d="M340 238H290" fill="none" stroke="#1d3cff" stroke-width="3"/>
+<path class="zap" d="M322 222l-8 14h8l-6 14" fill="none" stroke="#c4705b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="fly1"><g transform="scale(1.8)"><g><ellipse cx="0" cy="0" rx="6" ry="4" fill="#111"/><ellipse class="wg" cx="-2" cy="-5" rx="5" ry="3" fill="#dfe6ff" stroke="#111" stroke-width="1"/><ellipse class="wg" cx="3" cy="-5" rx="5" ry="3" fill="#dfe6ff" stroke="#111" stroke-width="1"/></g></g><animateMotion dur="7s" repeatCount="indefinite" path="M10 10Q110 -20 230 70L360 70Q392 72 388 110L388 236" keyPoints="0;.34;.34;.82;1;1" keyTimes="0;.22;.3;.75;.85;1" calcMode="linear"/></g>
+<text class="st" x="460" y="80"><tspan class="n">1</tspan> flypaper traps a fly</text>
+<text class="st" x="460" y="140"><tspan class="n">2</tspan> a blade scrapes it off</text>
+<text class="st" x="460" y="250"><tspan class="n">3</tspan> bacteria digest it</text>
+<text class="st" x="150" y="296"><tspan class="n">4</tspan> electricity tells the time</text>
+</svg><figcaption class="fc">Our own sketch of the flypaper clock, not the original object.</figcaption></figure>
+<ol class="tl4">
+<li><b>How it started</b><span class="h">Robots that run on flies.</span><span class="s">Scientists at Bristol Robotics Laboratory were already building “EcoBots” powered by bacteria that digest flies. The designers asked: what if this technology moved into our homes?</span></li>
+<li><b>2008–09</b><span class="h">Robots for the home, but not as we know them.</span><span class="s">No humanoids, no cute robot pets. The designers asked what a domestic robot could be if it didn’t copy the robots of films and adverts.</span></li>
+<li><b>The twist</b><span class="h">They eat to stay alive.</span><span class="s">A clock that catches flies on a loop of flypaper and feeds them to bacteria, which make its electricity. In the same series: a coffee table that catches mice and a lampshade that lures insects.</span></li>
+<li><b>The point</b><span class="h">Product or predator?</span><span class="s">Something in between a piece of furniture and a hunting pet. The prototypes barely caught enough flies to run, but working was never the goal: people’s disgust was the debate.</span></li>
+</ol>
+</div>
+<p class="tq">A clock that kills to tell the time. <em>Would you hang it in your kitchen?</em></p>
+</div>
+</section>
+
 <section class="pz why" id="why" aria-label="Why speculate">
 <p class="kick">Why speculate?</p>
 <h2 class="big">Not to predict. <em>To open up.</em></h2>
@@ -920,6 +1281,34 @@ h2{margin:0;font-weight:700;font-size:clamp(23.04px,2.59vw,37.44px);line-height:
 <ul class="ex"><li>…a new cat appeared.</li><li>…someone’s most embarrassing moment was revealed.</li><li>…the camera captured a parallel universe.</li><li>…one random object disappeared.</li><li>…everyone in the picture turned into a potato.</li></ul>
 </section>
 
+<section class="refs" id="refs" aria-label="References">
+<p class="kick">References</p>
+<h2 class="big">Sources.</h2>
+<div class="rg">
+<div><h3>The book</h3><ul>
+<li>Dunne, A. &amp; Raby, F. (2013). <i>Speculative Everything: Design, Fiction, and Social Dreaming.</i> Cambridge, MA: MIT Press.</li>
+</ul></div>
+<div><h3>Futures and foresight</h3><ul>
+<li>Candy, S. (2010). <i>The Futures of Everyday Life: Politics and the Design of Experiential Scenarios.</i> PhD thesis, University of Hawaiʻi at Mānoa. (The futures cone.)</li>
+<li>Wack, P. (1985). Scenarios: Uncharted Waters Ahead. <i>Harvard Business Review</i>, 63(5). (Shell’s scenario planning.)</li>
+<li>Kaku, M. (2008). <i>Physics of the Impossible.</i> New York: Doubleday.</li>
+<li>General Motors &amp; Bel Geddes, N. (1939). <i>Futurama</i>, New York World’s Fair.</li>
+</ul></div>
+<div><h3>Design projects</h3><ul>
+<li>Dunne &amp; Raby (2013). <i>United Micro Kingdoms.</i></li>
+<li>Superflux (2017). <i>Mitigation of Shock.</i></li>
+<li>Auger, J., Loizeau, J. &amp; Zivanovic, A. (2008–09). <i>Carnivorous Domestic Entertainment Robots.</i></li>
+</ul></div>
+<div><h3>Literature and thought experiments</h3><ul>
+<li>Carroll, L. (1865). <i>Alice’s Adventures in Wonderland.</i></li>
+<li>Dick, P. K. (1962). <i>The Man in the High Castle.</i></li>
+<li>Foot, P. (1967). The Problem of Abortion and the Doctrine of the Double Effect. <i>Oxford Review</i>, 5. (The trolley problem.)</li>
+</ul></div>
+<div class="wide2"><h3>Films and series</h3><p><i>Contagion</i> (2011) · <i>Parasite</i> (2019) · <i>Fall</i> (2022) · <i>Squid Game</i> (2021) · <i>Black Mirror</i>, “Nosedive” (2016) · <i>The Platform</i> (2019) · <i>Obsession</i> · <i>Interstellar</i> (2014) · <i>Jurassic World</i> (2015) · <i>The Matrix</i> (1999) · <i>Avatar</i> (2009) · <i>Harry Potter</i> · <i>Game of Thrones</i> (2011–19) · <i>Bird Box</i> (2018) · <i>Final Destination</i> (2000) · <i>Barbie</i> (2023)</p></div>
+</div>
+<p class="abn">Diagrams and illustrations in this presentation are our own sketches unless noted. Film posters are used for discussion in a seminar setting.</p>
+</section>
+
 </main>
 
 <script>
@@ -971,6 +1360,30 @@ setInterval(step,reduce?2200:360);
 
 requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('open'),250));
 setTimeout(()=>document.querySelectorAll('.lb').forEach(e=>e.remove()),1800);
+
+
+(()=>{const f=document.getElementById('fit');if(!f)return;new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>f.classList.add('in'),500);o.disconnect()}})},{threshold:.5}).observe(f)})();
+
+(()=>{const f=document.getElementById('fan');if(!f)return;const C=document.getElementById('fanC'),B=f.querySelectorAll('.tog button');
+const T=['<b>One future.</b>','<b>Many futures.</b><span>Some we want, some we don’t.</span>'];
+const set=i=>{f.classList.toggle('open',i===1);B.forEach(b=>b.classList.toggle('on',+b.dataset.f===i));C.innerHTML=T[i]};
+B.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.f)));})();
+
+
+(()=>{const t=document.getElementById('lcdT');if(!t)return;let m=9;setInterval(()=>{m=(m+1)%60;t.textContent='12:'+String(m).padStart(2,'0')},2000)})();
+
+(()=>{const l=document.getElementById('abl');if(!l)return;new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){l.classList.add('in');o.disconnect()}})},{threshold:.2}).observe(l)})();
+/* intro: then / now */
+(()=>{const box=document.getElementById('dh');if(!box)return;
+const W=document.getElementById('dhW'),C=document.getElementById('dhC'),B=box.querySelectorAll('.tog button');
+const D=[['We used to ','dream.','A dream gives us somewhere else to go, and a reason to start moving.'],['Now we mostly ','hope.','Hope waits and wishes. It doesn’t tell us where we are going.']];
+let cur=0;
+const set=i=>{if(i===cur)return;cur=i;B.forEach(b=>b.classList.toggle('on',+b.dataset.d===i));
+W.previousSibling.textContent=D[i][0];W.textContent=D[i][1];C.textContent=D[i][2];
+W.classList.remove('flick');void W.offsetWidth;W.classList.add('flick')};
+B.forEach(b=>b.addEventListener('click',()=>set(+b.dataset.d)));
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>set(1),1400);o.disconnect()}})},{threshold:.6}).observe(box);
+})();
 
 /* scene 2: sorting table */
 const pool=document.getElementById('pool'),lanes=document.getElementById('lanes'),cap=document.getElementById('cap');
